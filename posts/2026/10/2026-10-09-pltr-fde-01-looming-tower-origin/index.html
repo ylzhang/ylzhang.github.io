@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>《末日巨塔》背后：Palantir 为什么诞生，FDE 到底是什么 | Z&#39;s Blog</title>
+<meta name="keywords" content="AI, 管理, 大公司">
+<meta name="description" content="
+FDE 不是被公司外派到客户现场的工程师，而是被扔进别人的组织里、把散落各处的碎片拼成一张完整画面的人。
+要讲清楚这件事，得先从 Palantir 新员工入职时领到的五本书说起。这五本书没有一本是讲 Palantir 软件怎么用的：一本讲 9·11 前的情报世界，一本讲用户访谈，一本讲时间管理，一本是 1979 年的即兴表演手册，还有一本是瑞·达利欧的《原则》。1
+公司的逻辑很直白：软件可以在工位上学，有些东西在工位上学不到——怎么读懂一个房间，怎么扛下永远做不完的活，怎么在客户描述了一个错误问题时找到真正的问题。每一本书，都是给一种病打预防针。
+这四篇就一本一本拆：它们各自在防什么病，Palantir 为什么觉得这些病比写代码更要命，以及剥掉营销号的神话之后，真实的 FDE 到底在解决什么问题。
+排在第二位的《末日巨塔》（The Looming Tower），打的是「把数据整合当成管道问题」这一针。1 这一针，正好也是 Palantir 这家公司存在的理由。
+
+9·11 不是情报不够，是情报拼不起来
+Lawrence Wright 这本书写的是基地组织的崛起和通向 9·11 的那条路。它拿了 2007 年的普利策奖，但 Palantir 让员工读它，不是为了上反恐课。2
+书里反复出现一种画面：中情局、联邦调查局、国务院、军方，各自手里都攥着一块拼图。有人知道两个劫机者在美国，有人知道他们去过恐怖分子的训练营，有人截获过通信，有人在盯着一个叫哈立德的人。可这些碎片躺在不同的数据库、不同的保密级别、不同的部门墙后面，谁也看不见谁的。
+9·11 调查委员会后来的结论很直白：美国情报界在 2001 年夏天拥有大量指向一次重大袭击的信息，却没能把它们整合起来——失败的核心不是没拿到情报，而是信息共享与分析的系统性失灵。3
+换句话说，大楼不是被情报缺口击倒的，是被组织边界击倒的。Wright 把这种失灵写得极细，细到你能看见每一次「本来可以」：一次本该转交却没转交的线索，一道阻止信息流动的「墙」，一个没人有权跨过去的部门。
+Palantir 的创始人把这本书发给每一个新员工，潜台词是：你接下来要去接的那些活——客户说「我们要打通数据」——听上去像管道工程，像把 A 库的数据搬到 B 库。但《末日巨塔》告诉你，那从来不是管道问题。
+管道问题的答案是 ETL 工具。拼图问题的答案，是有人愿意走进那个房间，搞清楚每一块碎片在哪、归谁、为什么不让别人看，然后想办法把它们放到同一张桌子上。这个人，就是 FDE。
+
+Palantir 诞生在那道「墙」的废墟上
+Palantir 成立于 2003 年——SEC 的文件显示是 2003 年 5 月，公开场合常把 2004 年算作创办元年。创始人是 Peter Thiel，PayPal 的联合创始人。4 当时 Thiel 刚把 PayPal 卖给 eBay，手里有钱，脑子里有一个在 PayPal 时期就验证过的想法：用算法在海量交易里抓欺诈。">
+<meta name="author" content="y9 .Z">
+<link rel="canonical" href="https://blog.zhangky.com/posts/2026/10/2026-10-09-pltr-fde-01-looming-tower-origin/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.0eb99eb1e5a9cfa9723a7e83a983545169130f14902c8cc0c294aadb9e4129ab.css" integrity="sha256-DrmeseWpz6lyOn6DqYNUUWkTDxSQLIzAwpSq255BKas=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://blog.zhangky.com/images/logo.svg">
+<link rel="icon" type="image/png" sizes="16x16" href="https://blog.zhangky.com/images/logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="https://blog.zhangky.com/images/logo.svg">
+<link rel="apple-touch-icon" href="https://blog.zhangky.com/images/logo.svg">
+<link rel="mask-icon" href="https://blog.zhangky.com/images/logo.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://blog.zhangky.com/posts/2026/10/2026-10-09-pltr-fde-01-looming-tower-origin/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script>
+<style>
+  .post-content p { text-indent: 2em; }
+  .post-content > p:first-of-type { text-indent: 0; }
+  .post-content h1, .post-content h2, .post-content h3, .post-content h4 { text-indent: 0; }
+  .post-content blockquote,
+  .post-content blockquote p,
+  .post-content pre, .post-content code, .post-content .highlight, .post-content div.highlight,
+  .post-content figure, .post-content figure p, .post-content img,
+  .post-content table, .post-content ul, .post-content ol, .post-content li,
+  .post-content .footnotes, .post-content .footnotes p,
+  .post-content section.footnotes p { text-indent: 0; }
+</style>
+<meta property="og:url" content="https://blog.zhangky.com/posts/2026/10/2026-10-09-pltr-fde-01-looming-tower-origin/">
+  <meta property="og:site_name" content="Z&#39;s Blog">
+  <meta property="og:title" content="《末日巨塔》背后：Palantir 为什么诞生，FDE 到底是什么">
+  <meta property="og:description" content="
+FDE 不是被公司外派到客户现场的工程师，而是被扔进别人的组织里、把散落各处的碎片拼成一张完整画面的人。
+要讲清楚这件事，得先从 Palantir 新员工入职时领到的五本书说起。这五本书没有一本是讲 Palantir 软件怎么用的：一本讲 9·11 前的情报世界，一本讲用户访谈，一本讲时间管理，一本是 1979 年的即兴表演手册，还有一本是瑞·达利欧的《原则》。1
+公司的逻辑很直白：软件可以在工位上学，有些东西在工位上学不到——怎么读懂一个房间，怎么扛下永远做不完的活，怎么在客户描述了一个错误问题时找到真正的问题。每一本书，都是给一种病打预防针。
+这四篇就一本一本拆：它们各自在防什么病，Palantir 为什么觉得这些病比写代码更要命，以及剥掉营销号的神话之后，真实的 FDE 到底在解决什么问题。
+排在第二位的《末日巨塔》（The Looming Tower），打的是「把数据整合当成管道问题」这一针。1 这一针，正好也是 Palantir 这家公司存在的理由。
+9·11 不是情报不够，是情报拼不起来 Lawrence Wright 这本书写的是基地组织的崛起和通向 9·11 的那条路。它拿了 2007 年的普利策奖，但 Palantir 让员工读它，不是为了上反恐课。2
+书里反复出现一种画面：中情局、联邦调查局、国务院、军方，各自手里都攥着一块拼图。有人知道两个劫机者在美国，有人知道他们去过恐怖分子的训练营，有人截获过通信，有人在盯着一个叫哈立德的人。可这些碎片躺在不同的数据库、不同的保密级别、不同的部门墙后面，谁也看不见谁的。
+9·11 调查委员会后来的结论很直白：美国情报界在 2001 年夏天拥有大量指向一次重大袭击的信息，却没能把它们整合起来——失败的核心不是没拿到情报，而是信息共享与分析的系统性失灵。3
+换句话说，大楼不是被情报缺口击倒的，是被组织边界击倒的。Wright 把这种失灵写得极细，细到你能看见每一次「本来可以」：一次本该转交却没转交的线索，一道阻止信息流动的「墙」，一个没人有权跨过去的部门。
+Palantir 的创始人把这本书发给每一个新员工，潜台词是：你接下来要去接的那些活——客户说「我们要打通数据」——听上去像管道工程，像把 A 库的数据搬到 B 库。但《末日巨塔》告诉你，那从来不是管道问题。
+管道问题的答案是 ETL 工具。拼图问题的答案，是有人愿意走进那个房间，搞清楚每一块碎片在哪、归谁、为什么不让别人看，然后想办法把它们放到同一张桌子上。这个人，就是 FDE。
+Palantir 诞生在那道「墙」的废墟上 Palantir 成立于 2003 年——SEC 的文件显示是 2003 年 5 月，公开场合常把 2004 年算作创办元年。创始人是 Peter Thiel，PayPal 的联合创始人。4 当时 Thiel 刚把 PayPal 卖给 eBay，手里有钱，脑子里有一个在 PayPal 时期就验证过的想法：用算法在海量交易里抓欺诈。">
+  <meta property="og:locale" content="zh-cn">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-10-09T09:00:00+08:00">
+    <meta property="article:modified_time" content="2026-10-09T09:00:00+08:00">
+    <meta property="article:tag" content="AI">
+    <meta property="article:tag" content="管理">
+    <meta property="article:tag" content="大公司">
+      <meta property="og:image" content="https://blog.zhangky.com/images/logo.svg">
+      <meta property="og:see_also" content="https://blog.zhangky.com/posts/2026/10/2026-10-30-pltr-fde-04-principles-ai-hype/">
+      <meta property="og:see_also" content="https://blog.zhangky.com/posts/2026/10/2026-10-23-pltr-fde-03-impro-gtd-mindset/">
+      <meta property="og:see_also" content="https://blog.zhangky.com/posts/2026/10/2026-10-16-pltr-fde-02-interviewing-users-craft/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://blog.zhangky.com/images/logo.svg">
+<meta name="twitter:title" content="《末日巨塔》背后：Palantir 为什么诞生，FDE 到底是什么">
+<meta name="twitter:description" content="
+FDE 不是被公司外派到客户现场的工程师，而是被扔进别人的组织里、把散落各处的碎片拼成一张完整画面的人。
+要讲清楚这件事，得先从 Palantir 新员工入职时领到的五本书说起。这五本书没有一本是讲 Palantir 软件怎么用的：一本讲 9·11 前的情报世界，一本讲用户访谈，一本讲时间管理，一本是 1979 年的即兴表演手册，还有一本是瑞·达利欧的《原则》。1
+公司的逻辑很直白：软件可以在工位上学，有些东西在工位上学不到——怎么读懂一个房间，怎么扛下永远做不完的活，怎么在客户描述了一个错误问题时找到真正的问题。每一本书，都是给一种病打预防针。
+这四篇就一本一本拆：它们各自在防什么病，Palantir 为什么觉得这些病比写代码更要命，以及剥掉营销号的神话之后，真实的 FDE 到底在解决什么问题。
+排在第二位的《末日巨塔》（The Looming Tower），打的是「把数据整合当成管道问题」这一针。1 这一针，正好也是 Palantir 这家公司存在的理由。
+
+9·11 不是情报不够，是情报拼不起来
+Lawrence Wright 这本书写的是基地组织的崛起和通向 9·11 的那条路。它拿了 2007 年的普利策奖，但 Palantir 让员工读它，不是为了上反恐课。2
+书里反复出现一种画面：中情局、联邦调查局、国务院、军方，各自手里都攥着一块拼图。有人知道两个劫机者在美国，有人知道他们去过恐怖分子的训练营，有人截获过通信，有人在盯着一个叫哈立德的人。可这些碎片躺在不同的数据库、不同的保密级别、不同的部门墙后面，谁也看不见谁的。
+9·11 调查委员会后来的结论很直白：美国情报界在 2001 年夏天拥有大量指向一次重大袭击的信息，却没能把它们整合起来——失败的核心不是没拿到情报，而是信息共享与分析的系统性失灵。3
+换句话说，大楼不是被情报缺口击倒的，是被组织边界击倒的。Wright 把这种失灵写得极细，细到你能看见每一次「本来可以」：一次本该转交却没转交的线索，一道阻止信息流动的「墙」，一个没人有权跨过去的部门。
+Palantir 的创始人把这本书发给每一个新员工，潜台词是：你接下来要去接的那些活——客户说「我们要打通数据」——听上去像管道工程，像把 A 库的数据搬到 B 库。但《末日巨塔》告诉你，那从来不是管道问题。
+管道问题的答案是 ETL 工具。拼图问题的答案，是有人愿意走进那个房间，搞清楚每一块碎片在哪、归谁、为什么不让别人看，然后想办法把它们放到同一张桌子上。这个人，就是 FDE。
+
+Palantir 诞生在那道「墙」的废墟上
+Palantir 成立于 2003 年——SEC 的文件显示是 2003 年 5 月，公开场合常把 2004 年算作创办元年。创始人是 Peter Thiel，PayPal 的联合创始人。4 当时 Thiel 刚把 PayPal 卖给 eBay，手里有钱，脑子里有一个在 PayPal 时期就验证过的想法：用算法在海量交易里抓欺诈。">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Posts",
+      "item": "https://blog.zhangky.com/posts/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "《末日巨塔》背后：Palantir 为什么诞生，FDE 到底是什么",
+      "item": "https://blog.zhangky.com/posts/2026/10/2026-10-09-pltr-fde-01-looming-tower-origin/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "《末日巨塔》背后：Palantir 为什么诞生，FDE 到底是什么",
+  "name": "《末日巨塔》背后：Palantir 为什么诞生，FDE 到底是什么",
+  "description": "\nFDE 不是被公司外派到客户现场的工程师，而是被扔进别人的组织里、把散落各处的碎片拼成一张完整画面的人。\n要讲清楚这件事，得先从 Palantir 新员工入职时领到的五本书说起。这五本书没有一本是讲 Palantir 软件怎么用的：一本讲 9·11 前的情报世界，一本讲用户访谈，一本讲时间管理，一本是 1979 年的即兴表演手册，还有一本是瑞·达利欧的《原则》。1\n公司的逻辑很直白：软件可以在工位上学，有些东西在工位上学不到——怎么读懂一个房间，怎么扛下永远做不完的活，怎么在客户描述了一个错误问题时找到真正的问题。每一本书，都是给一种病打预防针。\n这四篇就一本一本拆：它们各自在防什么病，Palantir 为什么觉得这些病比写代码更要命，以及剥掉营销号的神话之后，真实的 FDE 到底在解决什么问题。\n排在第二位的《末日巨塔》（The Looming Tower），打的是「把数据整合当成管道问题」这一针。1 这一针，正好也是 Palantir 这家公司存在的理由。\n9·11 不是情报不够，是情报拼不起来 Lawrence Wright 这本书写的是基地组织的崛起和通向 9·11 的那条路。它拿了 2007 年的普利策奖，但 Palantir 让员工读它，不是为了上反恐课。2\n书里反复出现一种画面：中情局、联邦调查局、国务院、军方，各自手里都攥着一块拼图。有人知道两个劫机者在美国，有人知道他们去过恐怖分子的训练营，有人截获过通信，有人在盯着一个叫哈立德的人。可这些碎片躺在不同的数据库、不同的保密级别、不同的部门墙后面，谁也看不见谁的。\n9·11 调查委员会后来的结论很直白：美国情报界在 2001 年夏天拥有大量指向一次重大袭击的信息，却没能把它们整合起来——失败的核心不是没拿到情报，而是信息共享与分析的系统性失灵。3\n换句话说，大楼不是被情报缺口击倒的，是被组织边界击倒的。Wright 把这种失灵写得极细，细到你能看见每一次「本来可以」：一次本该转交却没转交的线索，一道阻止信息流动的「墙」，一个没人有权跨过去的部门。\nPalantir 的创始人把这本书发给每一个新员工，潜台词是：你接下来要去接的那些活——客户说「我们要打通数据」——听上去像管道工程，像把 A 库的数据搬到 B 库。但《末日巨塔》告诉你，那从来不是管道问题。\n管道问题的答案是 ETL 工具。拼图问题的答案，是有人愿意走进那个房间，搞清楚每一块碎片在哪、归谁、为什么不让别人看，然后想办法把它们放到同一张桌子上。这个人，就是 FDE。\nPalantir 诞生在那道「墙」的废墟上 Palantir 成立于 2003 年——SEC 的文件显示是 2003 年 5 月，公开场合常把 2004 年算作创办元年。创始人是 Peter Thiel，PayPal 的联合创始人。4 当时 Thiel 刚把 PayPal 卖给 eBay，手里有钱，脑子里有一个在 PayPal 时期就验证过的想法：用算法在海量交易里抓欺诈。\n",
+  "keywords": [
+    "AI", "管理", "大公司"
+  ],
+  "articleBody": "\nFDE 不是被公司外派到客户现场的工程师，而是被扔进别人的组织里、把散落各处的碎片拼成一张完整画面的人。\n要讲清楚这件事，得先从 Palantir 新员工入职时领到的五本书说起。这五本书没有一本是讲 Palantir 软件怎么用的：一本讲 9·11 前的情报世界，一本讲用户访谈，一本讲时间管理，一本是 1979 年的即兴表演手册，还有一本是瑞·达利欧的《原则》。1\n公司的逻辑很直白：软件可以在工位上学，有些东西在工位上学不到——怎么读懂一个房间，怎么扛下永远做不完的活，怎么在客户描述了一个错误问题时找到真正的问题。每一本书，都是给一种病打预防针。\n这四篇就一本一本拆：它们各自在防什么病，Palantir 为什么觉得这些病比写代码更要命，以及剥掉营销号的神话之后，真实的 FDE 到底在解决什么问题。\n排在第二位的《末日巨塔》（The Looming Tower），打的是「把数据整合当成管道问题」这一针。1 这一针，正好也是 Palantir 这家公司存在的理由。\n9·11 不是情报不够，是情报拼不起来 Lawrence Wright 这本书写的是基地组织的崛起和通向 9·11 的那条路。它拿了 2007 年的普利策奖，但 Palantir 让员工读它，不是为了上反恐课。2\n书里反复出现一种画面：中情局、联邦调查局、国务院、军方，各自手里都攥着一块拼图。有人知道两个劫机者在美国，有人知道他们去过恐怖分子的训练营，有人截获过通信，有人在盯着一个叫哈立德的人。可这些碎片躺在不同的数据库、不同的保密级别、不同的部门墙后面，谁也看不见谁的。\n9·11 调查委员会后来的结论很直白：美国情报界在 2001 年夏天拥有大量指向一次重大袭击的信息，却没能把它们整合起来——失败的核心不是没拿到情报，而是信息共享与分析的系统性失灵。3\n换句话说，大楼不是被情报缺口击倒的，是被组织边界击倒的。Wright 把这种失灵写得极细，细到你能看见每一次「本来可以」：一次本该转交却没转交的线索，一道阻止信息流动的「墙」，一个没人有权跨过去的部门。\nPalantir 的创始人把这本书发给每一个新员工，潜台词是：你接下来要去接的那些活——客户说「我们要打通数据」——听上去像管道工程，像把 A 库的数据搬到 B 库。但《末日巨塔》告诉你，那从来不是管道问题。\n管道问题的答案是 ETL 工具。拼图问题的答案，是有人愿意走进那个房间，搞清楚每一块碎片在哪、归谁、为什么不让别人看，然后想办法把它们放到同一张桌子上。这个人，就是 FDE。\nPalantir 诞生在那道「墙」的废墟上 Palantir 成立于 2003 年——SEC 的文件显示是 2003 年 5 月，公开场合常把 2004 年算作创办元年。创始人是 Peter Thiel，PayPal 的联合创始人。4 当时 Thiel 刚把 PayPal 卖给 eBay，手里有钱，脑子里有一个在 PayPal 时期就验证过的想法：用算法在海量交易里抓欺诈。\nPayPal 当年能活下来，靠的就是一套反欺诈系统——在数以百万计的交易里识别哪些是骗子。Thiel 想把同样的能力搬到情报分析上：在海量数据里识别哪些是威胁。这个想法刚好撞上 9·11 之后美国情报界的反思：要打破部门墙，要让数据能跨机构流动。\n早期投资人里有一个名字很关键：In-Q-Tel，美国中情局的风险投资部门。5 这意味着 Palantir 从第一天起就不是在做普通的商业软件，它的第一个客户是情报机构，第一个场景是反恐。后来的 Gotham 平台（面向政府）和 Foundry 平台（面向企业），都是从那套「把碎片拼起来」的能力长出来的。\nPalantir 官网至今还把这件事写在自我介绍里：公司成立于 2003 年，目的是帮助美国情报界解决关键的数据问题，同时保护公民自由；后来才把前线部署学到的东西用回到商业企业。6 注意这句话里的两个词——「前线部署」和「学到的东西」。\n为什么软件公司要强调「前线」？因为他们很早就发现，客户买的不是一个能跑的软件，而是一个能在自己那摊烂数据里跑起来的软件。而「能跑起来」这件事，远程卖一个许可证是做不到的。\n于是他们派工程师进驻客户。不是去做技术支持，不是去交付项目，而是从第一次对话开始，跟客户一起把问题定义清楚、把数据接起来、把模型搭出来，一直到它真的在生产环境里用起来。Palantir 把这个角色叫 Forward Deployed Engineer，前线部署工程师，简称 FDE。\n到 2026 年，Palantir 的招聘页面上对这个岗位的描述依然是：从第一次客户对话到生产交付，端到端负责；嵌入政府客户，设计、构建并交付定制软件和大模型工作流；需要大量出差，并拿到安全许可。7 二十多年过去，岗位的内核没变。\nFDE 到底是什么——三种流行的误解 讲了起源，就能反过来拆市面上对 FDE 的几种说法。\n第一种误解，说 FDE 就是「外派工程师」，是公司派到客户现场蹲点的开发。这把它看轻了。外派工程师的目标是把需求做完，FDE 的目标是搞清楚需求到底是什么。客户说「我要一个数据中台」，FDE 要判断的是：他真的需要中台，还是需要先把三个互相不说话的部门拉到一张桌子上？前者是工程问题，后者是组织问题。《末日巨塔》训练的就是后者的眼光。\n第二种误解，说 FDE 是「会写代码的售前」或「技术销售」。这也不对。售前的终点是签单，FDE 的终点是客户的问题真的被解决，而且是在生产环境里被解决。Palantir 的岗位描述里有一句很硬的话：responsible from first customer conversation through production delivery——从第一次对话到生产交付，责任贯穿始终。7 售前签完单就走，FDE 签完单才刚开始。\n第三种误解最隐蔽，说 FDE 是「全栈工程师 + 产品经理」的混合体。这个说法不算错，但它停在了技能清单上，没说到根上。FDE 的根是一种判断力：在信息不完整、边界不清晰、目标会变的现场，判断什么才是真正值得解决的问题。全栈和产品技能只是让他能动手去解，但动手之前的那一步判断，才是这个岗位被发明出来的原因。\n说到底，FDE 是被派去「在别人的组织里把碎片拼成完整画面」的人。拼图能力 \u003e 写代码能力。这也是为什么 Palantir 入职书单里不放数据结构教材，而放一本讲情报失灵的书——先让你看见「拼不起来」会死人，你才会认真对待「拼起来」这件事。\n从反恐到工厂，拼图问题没有变 Palantir 后来把这套东西搬到了商业世界，客户从情报机构变成了银行、药企、车企、能源公司。场景变了，但底层问题没变：每个大组织里都有散落的数据、互相不说话的部门、描述不清的需求，和一堆以为装个软件就能解决的管道幻觉。\n不同的是赌注。情报场景赌的是人命，商业场景赌的是效率、成本和合规。可《末日巨塔》给 FDE 上的那一课是通用的：当一个组织说「我们数据不通」的时候，百分之八十的情况下，不通的不是数据，是人。\n下一篇会顺着这个逻辑，去看 Palantir 给 FDE 的第二本书——Steve Portigal 的《Interviewing Users》。那本书训练的是更具体的一招：怎么在客户现场，问到真正的问题。因为把碎片拼起来的前提，是你得先知道每一块碎片长什么样，而客户通常不会主动告诉你。\n系列阅读快速跳转 日期 篇目 核心问题 10-09 《末日巨塔》背后：Palantir 为什么诞生，FDE 到底是什么 从 9·11 前的信息失灵，看 FDE 不是外派工程师而是拼图的人 10-16 《洞察人心》：FDE 的核心不是写代码，是问对问题 行业里真实的 FDE 每天在客户现场做什么，岗位怎么设立 10-23 《即兴》与《搞定》：FDE 的两种底色，看穿政治阻力与无边界工作 为什么「技术异议」常常是政治阻力，以及 FDE 如何不被工作淹死 10-30 《原则》之后：AI 时代 FDE 被吹爆，不见得是什么好事 营销号自嗨下的 FDE 泡沫，以及把 deepseek 部署进军工单位的真实问题 引用 Palantir 入职五书清单及每本书对应的「免疫」目标，综合整理自 forwarddeployedbook.com「The Palantir Reading List」专题与前员工公开回忆；部分早期回忆只列四本（不含《Principles》），近年版本为五本。《末日巨塔》（The Looming Tower）为 Lawrence Wright 所著，Knopf 2006 年出版，获 2007 年普利策非虚构类奖。文中 Palantir 起源、岗位描述等具体出处见下方数据来源。\n数据来源 Palantir 入职五书清单及每本书对应的「免疫」目标，综合整理自 forwarddeployedbook.com「The Palantir Reading List」专题与前员工公开回忆；部分早期回忆只列四本（不含《Principles》），近年版本为五本。 ↩︎ ↩︎\nLawrence Wright, The Looming Tower: Al-Qaeda and the Road to 9/11, Knopf, 2006；该书获 2007 年普利策非虚构类奖。 ↩︎\n美国 9·11 调查委员会（National Commission on Terrorist Attacks Upon the United States），《The 9/11 Commission Report》，2004 年 7 月。关于信息共享失灵的结论见报告第 8 章「The System Was Blinking Red」及相关章节。 ↩︎\nPalantir Technologies 向 SEC 提交的文件（如 S-1/F-1）显示公司成立于 2003 年 5 月；Peter Thiel 为联合创始人。公开资料与公司官网常以 2003 年为创办年份，部分媒体写作 2004 年。 ↩︎\nIn-Q-Tel 为美国中情局下属风险投资机构，是 Palantir 早期投资方之一，此事在 Palantir 早期报道与公司发展综述中多有提及。 ↩︎\nPalantir 官网「About Us」介绍：公司成立于 2003 年，帮助解决美国情报界关键数据问题并保护公民自由，后将前线部署经验用于商业企业。 ↩︎\nPalantir 在 Built In 等招聘平台发布的「Forward Deployed Software Engineer」岗位描述，关键词：embedding with customers、own end-to-end projects、from first customer conversation through production delivery、substantial travel and security clearance。岗位描述版本随时间更新，核心职责表述稳定。 ↩︎ ↩︎\n",
+  "wordCount" : "301",
+  "inLanguage": "en",
+  "image": "https://blog.zhangky.com/images/logo.svg","datePublished": "2026-10-09T09:00:00+08:00",
+  "dateModified": "2026-10-09T09:00:00+08:00",
+  "author":{
+    "@type": "Person",
+    "name": "y9 .Z"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blog.zhangky.com/posts/2026/10/2026-10-09-pltr-fde-01-looming-tower-origin/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Z's Blog",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://blog.zhangky.com/images/logo.svg"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo" id="dynamic-logo">
+            <a href="https://blog.zhangky.com/" accesskey="h" title="Z&#39;s Blog (Alt + H)">
+                <img src="https://blog.zhangky.com/images/logo.svg" alt="" aria-label="logo"
+                    height="30">Z&#39;s Blog</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+                <a href="https://blog.zhangky.com/index.xml" title="RSS" aria-label="RSS Feed">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 11a9 9 0 0 1 9 9" />
+    <path d="M4 4a16 16 0 0 1 16 16" />
+    <circle cx="5" cy="19" r="1" />
+</svg>
+                </a>
+                
+
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://blog.zhangky.com/" title="Posts">
+                    <span>Posts</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://blog.zhangky.com/archives" title="Archive">
+                    <span>Archive</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://blog.zhangky.com/search/" title="Search (Alt &#43; /)" accesskey=/>
+                    <span>Search</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://blog.zhangky.com/tags/" title="Tags">
+                    <span>Tags</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://blog.zhangky.com/series/" title="Series">
+                    <span>Series</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://blog.zhangky.com/faq" title="FAQ">
+                    <span>FAQ</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+    <style>
+        .nav.scrolled {
+            background: var(--theme);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        .nav.scrolled #menu {
+            display: none;
+        }
+        .nav.scrolled .logo {
+            margin: auto;
+        }
+    </style>
+    <script>
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('.nav');
+            if (window.scrollY > nav.offsetHeight) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+    </script>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    <div class="breadcrumbs"><a href="https://blog.zhangky.com/">Home</a>&nbsp;»&nbsp;<a href="https://blog.zhangky.com/posts/">Posts</a></div>
+    <h1 class="post-title entry-hint-parent">
+      《末日巨塔》背后：Palantir 为什么诞生，FDE 到底是什么
+    </h1>
+    <div class="post-meta">   y9 .Z | <span title='2026-10-09 09:00:00 +0800 HKT'>October 9, 2026</span> | <span>18 min</span> | <span>Shanghai</span>&nbsp;|&nbsp;<span>
+    <a href="https://github.com/ylzhang/ylzhang.github.io/tree/main/content/posts/2026/10/2026-10-09-pltr-fde-01-looming-tower-origin.md" rel="noopener noreferrer edit" target="_blank">Suggest Changes</a>
+</span>
+
+</div>
+  </header> <div class="toc">
+    <details >
+        <summary accesskey="c" title="(Alt + C)">
+            <span class="details">Table of Contents</span>
+        </summary>
+
+        <div class="inner"><ul>
+                <li>
+                    <a href="#911-%e4%b8%8d%e6%98%af%e6%83%85%e6%8a%a5%e4%b8%8d%e5%a4%9f%e6%98%af%e6%83%85%e6%8a%a5%e6%8b%bc%e4%b8%8d%e8%b5%b7%e6%9d%a5" aria-label="9·11 不是情报不够，是情报拼不起来">9·11 不是情报不够，是情报拼不起来</a></li>
+                <li>
+                    <a href="#palantir-%e8%af%9e%e7%94%9f%e5%9c%a8%e9%82%a3%e9%81%93%e5%a2%99%e7%9a%84%e5%ba%9f%e5%a2%9f%e4%b8%8a" aria-label="Palantir 诞生在那道「墙」的废墟上">Palantir 诞生在那道「墙」的废墟上</a></li>
+                <li>
+                    <a href="#fde-%e5%88%b0%e5%ba%95%e6%98%af%e4%bb%80%e4%b9%88%e4%b8%89%e7%a7%8d%e6%b5%81%e8%a1%8c%e7%9a%84%e8%af%af%e8%a7%a3" aria-label="FDE 到底是什么——三种流行的误解">FDE 到底是什么——三种流行的误解</a></li>
+                <li>
+                    <a href="#%e4%bb%8e%e5%8f%8d%e6%81%90%e5%88%b0%e5%b7%a5%e5%8e%82%e6%8b%bc%e5%9b%be%e9%97%ae%e9%a2%98%e6%b2%a1%e6%9c%89%e5%8f%98" aria-label="从反恐到工厂，拼图问题没有变">从反恐到工厂，拼图问题没有变</a></li>
+                <li>
+                    <a href="#%e7%b3%bb%e5%88%97%e9%98%85%e8%af%bb%e5%bf%ab%e9%80%9f%e8%b7%b3%e8%bd%ac" aria-label="系列阅读快速跳转">系列阅读快速跳转</a><ul>
+                        
+                <li>
+                    <a href="#%e5%bc%95%e7%94%a8" aria-label="引用">引用</a></li>
+                <li>
+                    <a href="#%e6%95%b0%e6%8d%ae%e6%9d%a5%e6%ba%90" aria-label="数据来源">数据来源</a>
+                </li>
+            </ul>
+            </li>
+            </ul>
+        </div>
+    </details>
+</div>
+
+  <div class="post-content"><p><img alt="《末日巨塔》背后：Palantir 为什么诞生，FDE 到底是什么" loading="lazy" src="/images/posts/2026/10/pltr-fde-01-looming-tower-origin-cover.jpg"></p>
+<p>FDE 不是被公司外派到客户现场的工程师，而是被扔进别人的组织里、把散落各处的碎片拼成一张完整画面的人。</p>
+<p>要讲清楚这件事，得先从 Palantir 新员工入职时领到的五本书说起。这五本书没有一本是讲 Palantir 软件怎么用的：一本讲 9·11 前的情报世界，一本讲用户访谈，一本讲时间管理，一本是 1979 年的即兴表演手册，还有一本是瑞·达利欧的《原则》。<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></p>
+<p>公司的逻辑很直白：软件可以在工位上学，有些东西在工位上学不到——怎么读懂一个房间，怎么扛下永远做不完的活，怎么在客户描述了一个错误问题时找到真正的问题。每一本书，都是给一种病打预防针。</p>
+<p>这四篇就一本一本拆：它们各自在防什么病，Palantir 为什么觉得这些病比写代码更要命，以及剥掉营销号的神话之后，真实的 FDE 到底在解决什么问题。</p>
+<p>排在第二位的《末日巨塔》（The Looming Tower），打的是「把数据整合当成管道问题」这一针。<sup id="fnref1:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup> 这一针，正好也是 Palantir 这家公司存在的理由。</p>
+<hr>
+<h2 id="911-不是情报不够是情报拼不起来">9·11 不是情报不够，是情报拼不起来<a hidden class="anchor" aria-hidden="true" href="#911-不是情报不够是情报拼不起来">#</a></h2>
+<p>Lawrence Wright 这本书写的是基地组织的崛起和通向 9·11 的那条路。它拿了 2007 年的普利策奖，但 Palantir 让员工读它，不是为了上反恐课。<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup></p>
+<p>书里反复出现一种画面：中情局、联邦调查局、国务院、军方，各自手里都攥着一块拼图。有人知道两个劫机者在美国，有人知道他们去过恐怖分子的训练营，有人截获过通信，有人在盯着一个叫哈立德的人。可这些碎片躺在不同的数据库、不同的保密级别、不同的部门墙后面，谁也看不见谁的。</p>
+<p>9·11 调查委员会后来的结论很直白：美国情报界在 2001 年夏天拥有大量指向一次重大袭击的信息，却没能把它们整合起来——失败的核心不是没拿到情报，而是信息共享与分析的系统性失灵。<sup id="fnref:3"><a href="#fn:3" class="footnote-ref" role="doc-noteref">3</a></sup></p>
+<p>换句话说，大楼不是被情报缺口击倒的，是被组织边界击倒的。Wright 把这种失灵写得极细，细到你能看见每一次「本来可以」：一次本该转交却没转交的线索，一道阻止信息流动的「墙」，一个没人有权跨过去的部门。</p>
+<p>Palantir 的创始人把这本书发给每一个新员工，潜台词是：你接下来要去接的那些活——客户说「我们要打通数据」——听上去像管道工程，像把 A 库的数据搬到 B 库。但《末日巨塔》告诉你，那从来不是管道问题。</p>
+<p>管道问题的答案是 ETL 工具。拼图问题的答案，是有人愿意走进那个房间，搞清楚每一块碎片在哪、归谁、为什么不让别人看，然后想办法把它们放到同一张桌子上。这个人，就是 FDE。</p>
+<hr>
+<h2 id="palantir-诞生在那道墙的废墟上">Palantir 诞生在那道「墙」的废墟上<a hidden class="anchor" aria-hidden="true" href="#palantir-诞生在那道墙的废墟上">#</a></h2>
+<p>Palantir 成立于 2003 年——SEC 的文件显示是 2003 年 5 月，公开场合常把 2004 年算作创办元年。创始人是 Peter Thiel，PayPal 的联合创始人。<sup id="fnref:4"><a href="#fn:4" class="footnote-ref" role="doc-noteref">4</a></sup> 当时 Thiel 刚把 PayPal 卖给 eBay，手里有钱，脑子里有一个在 PayPal 时期就验证过的想法：用算法在海量交易里抓欺诈。</p>
+<p>PayPal 当年能活下来，靠的就是一套反欺诈系统——在数以百万计的交易里识别哪些是骗子。Thiel 想把同样的能力搬到情报分析上：在海量数据里识别哪些是威胁。这个想法刚好撞上 9·11 之后美国情报界的反思：要打破部门墙，要让数据能跨机构流动。</p>
+<p>早期投资人里有一个名字很关键：In-Q-Tel，美国中情局的风险投资部门。<sup id="fnref:5"><a href="#fn:5" class="footnote-ref" role="doc-noteref">5</a></sup> 这意味着 Palantir 从第一天起就不是在做普通的商业软件，它的第一个客户是情报机构，第一个场景是反恐。后来的 Gotham 平台（面向政府）和 Foundry 平台（面向企业），都是从那套「把碎片拼起来」的能力长出来的。</p>
+<p>Palantir 官网至今还把这件事写在自我介绍里：公司成立于 2003 年，目的是帮助美国情报界解决关键的数据问题，同时保护公民自由；后来才把前线部署学到的东西用回到商业企业。<sup id="fnref:6"><a href="#fn:6" class="footnote-ref" role="doc-noteref">6</a></sup> 注意这句话里的两个词——「前线部署」和「学到的东西」。</p>
+<p>为什么软件公司要强调「前线」？因为他们很早就发现，客户买的不是一个能跑的软件，而是一个能在自己那摊烂数据里跑起来的软件。而「能跑起来」这件事，远程卖一个许可证是做不到的。</p>
+<p>于是他们派工程师进驻客户。不是去做技术支持，不是去交付项目，而是从第一次对话开始，跟客户一起把问题定义清楚、把数据接起来、把模型搭出来，一直到它真的在生产环境里用起来。Palantir 把这个角色叫 Forward Deployed Engineer，前线部署工程师，简称 FDE。</p>
+<p>到 2026 年，Palantir 的招聘页面上对这个岗位的描述依然是：从第一次客户对话到生产交付，端到端负责；嵌入政府客户，设计、构建并交付定制软件和大模型工作流；需要大量出差，并拿到安全许可。<sup id="fnref:7"><a href="#fn:7" class="footnote-ref" role="doc-noteref">7</a></sup> 二十多年过去，岗位的内核没变。</p>
+<hr>
+<h2 id="fde-到底是什么三种流行的误解">FDE 到底是什么——三种流行的误解<a hidden class="anchor" aria-hidden="true" href="#fde-到底是什么三种流行的误解">#</a></h2>
+<p>讲了起源，就能反过来拆市面上对 FDE 的几种说法。</p>
+<p>第一种误解，说 FDE 就是「外派工程师」，是公司派到客户现场蹲点的开发。这把它看轻了。外派工程师的目标是把需求做完，FDE 的目标是搞清楚需求到底是什么。客户说「我要一个数据中台」，FDE 要判断的是：他真的需要中台，还是需要先把三个互相不说话的部门拉到一张桌子上？前者是工程问题，后者是组织问题。《末日巨塔》训练的就是后者的眼光。</p>
+<p>第二种误解，说 FDE 是「会写代码的售前」或「技术销售」。这也不对。售前的终点是签单，FDE 的终点是客户的问题真的被解决，而且是在生产环境里被解决。Palantir 的岗位描述里有一句很硬的话：responsible from first customer conversation through production delivery——从第一次对话到生产交付，责任贯穿始终。<sup id="fnref1:7"><a href="#fn:7" class="footnote-ref" role="doc-noteref">7</a></sup> 售前签完单就走，FDE 签完单才刚开始。</p>
+<p>第三种误解最隐蔽，说 FDE 是「全栈工程师 + 产品经理」的混合体。这个说法不算错，但它停在了技能清单上，没说到根上。FDE 的根是一种判断力：在信息不完整、边界不清晰、目标会变的现场，判断什么才是真正值得解决的问题。全栈和产品技能只是让他能动手去解，但动手之前的那一步判断，才是这个岗位被发明出来的原因。</p>
+<p>说到底，FDE 是被派去「在别人的组织里把碎片拼成完整画面」的人。拼图能力 &gt; 写代码能力。这也是为什么 Palantir 入职书单里不放数据结构教材，而放一本讲情报失灵的书——先让你看见「拼不起来」会死人，你才会认真对待「拼起来」这件事。</p>
+<hr>
+<h2 id="从反恐到工厂拼图问题没有变">从反恐到工厂，拼图问题没有变<a hidden class="anchor" aria-hidden="true" href="#从反恐到工厂拼图问题没有变">#</a></h2>
+<p>Palantir 后来把这套东西搬到了商业世界，客户从情报机构变成了银行、药企、车企、能源公司。场景变了，但底层问题没变：每个大组织里都有散落的数据、互相不说话的部门、描述不清的需求，和一堆以为装个软件就能解决的管道幻觉。</p>
+<p>不同的是赌注。情报场景赌的是人命，商业场景赌的是效率、成本和合规。可《末日巨塔》给 FDE 上的那一课是通用的：当一个组织说「我们数据不通」的时候，百分之八十的情况下，不通的不是数据，是人。</p>
+<p>下一篇会顺着这个逻辑，去看 Palantir 给 FDE 的第二本书——Steve Portigal 的《Interviewing Users》。那本书训练的是更具体的一招：怎么在客户现场，问到真正的问题。因为把碎片拼起来的前提，是你得先知道每一块碎片长什么样，而客户通常不会主动告诉你。</p>
+<hr>
+<h2 id="系列阅读快速跳转">系列阅读快速跳转<a hidden class="anchor" aria-hidden="true" href="#系列阅读快速跳转">#</a></h2>
+<table>
+  <thead>
+      <tr>
+          <th>日期</th>
+          <th>篇目</th>
+          <th>核心问题</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>10-09</td>
+          <td><a href="/posts/2026/10/2026-10-09-pltr-fde-01-looming-tower-origin/">《末日巨塔》背后：Palantir 为什么诞生，FDE 到底是什么</a></td>
+          <td>从 9·11 前的信息失灵，看 FDE 不是外派工程师而是拼图的人</td>
+      </tr>
+      <tr>
+          <td>10-16</td>
+          <td><a href="/posts/2026/10/2026-10-16-pltr-fde-02-interviewing-users-craft/">《洞察人心》：FDE 的核心不是写代码，是问对问题</a></td>
+          <td>行业里真实的 FDE 每天在客户现场做什么，岗位怎么设立</td>
+      </tr>
+      <tr>
+          <td>10-23</td>
+          <td><a href="/posts/2026/10/2026-10-23-pltr-fde-03-impro-gtd-mindset/">《即兴》与《搞定》：FDE 的两种底色，看穿政治阻力与无边界工作</a></td>
+          <td>为什么「技术异议」常常是政治阻力，以及 FDE 如何不被工作淹死</td>
+      </tr>
+      <tr>
+          <td>10-30</td>
+          <td><a href="/posts/2026/10/2026-10-30-pltr-fde-04-principles-ai-hype/">《原则》之后：AI 时代 FDE 被吹爆，不见得是什么好事</a></td>
+          <td>营销号自嗨下的 FDE 泡沫，以及把 deepseek 部署进军工单位的真实问题</td>
+      </tr>
+  </tbody>
+</table>
+<hr>
+<h3 id="引用">引用<a hidden class="anchor" aria-hidden="true" href="#引用">#</a></h3>
+<p>Palantir 入职五书清单及每本书对应的「免疫」目标，综合整理自 forwarddeployedbook.com「The Palantir Reading List」专题与前员工公开回忆；部分早期回忆只列四本（不含《Principles》），近年版本为五本。《末日巨塔》（<em>The Looming Tower</em>）为 Lawrence Wright 所著，Knopf 2006 年出版，获 2007 年普利策非虚构类奖。文中 Palantir 起源、岗位描述等具体出处见下方数据来源。</p>
+<h3 id="数据来源">数据来源<a hidden class="anchor" aria-hidden="true" href="#数据来源">#</a></h3>
+<div class="footnotes" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn:1">
+<p>Palantir 入职五书清单及每本书对应的「免疫」目标，综合整理自 forwarddeployedbook.com「The Palantir Reading List」专题与前员工公开回忆；部分早期回忆只列四本（不含《Principles》），近年版本为五本。&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a>&#160;<a href="#fnref1:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:2">
+<p>Lawrence Wright, <em>The Looming Tower: Al-Qaeda and the Road to 9/11</em>, Knopf, 2006；该书获 2007 年普利策非虚构类奖。&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:3">
+<p>美国 9·11 调查委员会（National Commission on Terrorist Attacks Upon the United States），《The 9/11 Commission Report》，2004 年 7 月。关于信息共享失灵的结论见报告第 8 章「The System Was Blinking Red」及相关章节。&#160;<a href="#fnref:3" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:4">
+<p>Palantir Technologies 向 SEC 提交的文件（如 S-1/F-1）显示公司成立于 2003 年 5 月；Peter Thiel 为联合创始人。公开资料与公司官网常以 2003 年为创办年份，部分媒体写作 2004 年。&#160;<a href="#fnref:4" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:5">
+<p>In-Q-Tel 为美国中情局下属风险投资机构，是 Palantir 早期投资方之一，此事在 Palantir 早期报道与公司发展综述中多有提及。&#160;<a href="#fnref:5" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:6">
+<p>Palantir 官网「About Us」介绍：公司成立于 2003 年，帮助解决美国情报界关键数据问题并保护公民自由，后将前线部署经验用于商业企业。&#160;<a href="#fnref:6" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:7">
+<p>Palantir 在 Built In 等招聘平台发布的「Forward Deployed Software Engineer」岗位描述，关键词：embedding with customers、own end-to-end projects、from first customer conversation through production delivery、substantial travel and security clearance。岗位描述版本随时间更新，核心职责表述稳定。&#160;<a href="#fnref:7" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a>&#160;<a href="#fnref1:7" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="https://blog.zhangky.com/series/%E8%A7%A3%E7%A0%81fdepalantir%E5%85%A5%E8%81%8C%E4%BA%94%E4%B9%A6%E9%87%8C%E7%9A%84%E7%9C%9F%E5%AE%9E%E6%88%98%E5%9C%BA/">合集：解码FDE：Palantir入职五书里的真实战场</a></li>
+    </ul>
+    <ul class="post-tags">
+      <li><a href="https://blog.zhangky.com/tags/ai/">AI</a></li>
+      <li><a href="https://blog.zhangky.com/tags/%E7%AE%A1%E7%90%86/">管理</a></li>
+      <li><a href="https://blog.zhangky.com/tags/%E5%A4%A7%E5%85%AC%E5%8F%B8/">大公司</a></li>
+    </ul>
+<nav class="paginav">
+  <a class="prev" href="https://blog.zhangky.com/posts/2026/10/2026-10-16-pltr-fde-02-interviewing-users-craft/">
+    <span class="title">« Prev</span>
+    <br>
+    <span>《洞察人心》：FDE 的核心不是写代码，是问对问题</span>
+  </a>
+  <a class="next" href="https://blog.zhangky.com/posts/2026/08/2026-08-17-harness-best-practices-dsh-revelations/">
+    <span class="title">Next »</span>
+    <br>
+    <span>Harness的最佳实践：DSH的64天启示录</span>
+  </a>
+</nav>
+
+
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://blog.zhangky.com/">Z&#39;s Blog</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+<style>
+   
+  .mermaid {
+    text-align: center;
+    margin: 2rem auto;
+    max-width: 95%;
+    overflow-x: auto;
+  }
+  
+   
+  .mermaid > svg {
+    margin: 0 auto;
+    max-width: 100%;
+    height: auto;
+  }
+  
+   
+  .mermaid flowchart {
+    width: 100%;
+  }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>
+  
+  window.mermaidConfig = {
+    startOnLoad: true,
+    theme: 'default',
+    flowchart: {
+      useMaxWidth: true,
+      htmlLabels: true,
+      curve: 'basis',
+      width: '100%',
+      height: 'auto'
+    },
+    sequence: {
+      useMaxWidth: true
+    },
+    gantt: {
+      useMaxWidth: true
+    }
+  };
+  
+  
+  document.addEventListener('DOMContentLoaded', function() {
+    
+    var codeBlocks = document.querySelectorAll('code.language-mermaid');
+    
+    
+    codeBlocks.forEach(function(codeBlock) {
+      var preBlock = codeBlock.parentNode;
+      var mermaidCode = codeBlock.textContent;
+      
+      
+      var mermaidContainer = document.createElement('div');
+      mermaidContainer.className = 'mermaid';
+      mermaidContainer.textContent = mermaidCode;
+      
+      
+      preBlock.parentNode.replaceChild(mermaidContainer, preBlock);
+    });
+    
+    
+    mermaid.initialize(window.mermaidConfig);
+  });
+</script>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = 'copy';
+
+        function copyingDone() {
+            copybutton.innerHTML = 'copied!';
+            setTimeout(() => {
+                copybutton.innerHTML = 'copy';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
+</script>
+</body>
+
+</html>
