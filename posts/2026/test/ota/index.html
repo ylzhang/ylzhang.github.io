@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>访问验证 · OTA 机票系统知识库</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 24px; background: #f5f6f8; color: #1f2328;
+    font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  .card {
+    width: 100%; max-width: 400px; background: #fff; border: 1px solid #e3e6ea;
+    border-radius: 14px; padding: 28px 24px; box-shadow: 0 8px 28px rgba(16, 24, 40, .06);
+  }
+  h1 { margin: 0 0 6px; font-size: 19px; line-height: 1.4; }
+  .sub { margin: 0 0 22px; color: #667085; font-size: 13px; }
+  label { display: block; margin: 0 0 6px; font-size: 13px; color: #475467; }
+  .row { display: flex; gap: 8px; }
+  input {
+    flex: 1; min-width: 0; height: 42px; padding: 0 12px; font-size: 15px; color: #1f2328;
+    border: 1px solid #d0d5dd; border-radius: 8px; background: #fff; outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  input:focus { border-color: #1f6feb; box-shadow: 0 0 0 3px rgba(31, 111, 235, .12); }
+  button {
+    height: 42px; padding: 0 16px; flex: none; font-size: 14px; font-weight: 500; cursor: pointer;
+    color: #fff; background: #1f6feb; border: 0; border-radius: 8px; white-space: nowrap;
+    transition: background .15s, opacity .15s;
+  }
+  button:hover { background: #1a5fce; }
+  button:disabled { opacity: .6; cursor: default; }
+  #step-code { margin-top: 18px; }
+  .hint { margin: 8px 0 0; font-size: 12px; color: #667085; display: flex; justify-content: space-between; gap: 10px; }
+  .hint a { color: #1f6feb; text-decoration: none; flex: none; }
+  .hint a.disabled { color: #98a2b3; pointer-events: none; }
+  .msg { min-height: 20px; margin: 14px 0 0; font-size: 13px; color: #b42318; }
+  .tiny { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid #eef0f3; font-size: 12px; color: #98a2b3; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main class="card">
+  <h1>OTA 机票系统知识库</h1>
+  <p class="sub">该内容仅限受邀访问，请先完成手机验证</p>
+
+  <div id="step-phone">
+    <label for="phone">手机号</label>
+    <div class="row">
+      <input id="phone" type="tel" inputmode="numeric" maxlength="11" placeholder="请输入 11 位手机号" autocomplete="tel">
+      <button id="send" type="button">获取验证码</button>
+    </div>
+  </div>
+
+  <div id="step-code" hidden>
+    <label for="code">验证码</label>
+    <div class="row">
+      <input id="code" type="text" inputmode="numeric" maxlength="4" placeholder="请输入 4 位验证码" autocomplete="one-time-code">
+      <button id="verify" type="button">验证</button>
+    </div>
+    <p class="hint"><span id="sent-to"></span><a href="#" id="resend">重新发送</a></p>
+  </div>
+
+  <p id="msg" class="msg" role="status" aria-live="polite"></p>
+  <p class="tiny">演示环境：短信不会真实发送。</p>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var SALT = 'blog.zhangky.com/gate/v1';
+  var ITER = 150000;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var phone = $('phone');
+  var code = $('code');
+  var msg = $('msg');
+  var sentTo = $('sent-to');
+  var resend = $('resend');
+  var timer = null;
+
+  function setMsg(text) { msg.textContent = text || ''; }
+
+  phone.addEventListener('input', function () {
+    phone.value = phone.value.replace(/\D/g, '').slice(0, 11);
+  });
+  code.addEventListener('input', function () {
+    code.value = code.value.replace(/\D/g, '').slice(0, 4);
+  });
+
+  function startCountdown() {
+    var left = 60;
+    resend.classList.add('disabled');
+    resend.textContent = '重新发送(' + left + 's)';
+    clearInterval(timer);
+    timer = setInterval(function () {
+      left--;
+      if (left <= 0) {
+        clearInterval(timer);
+        resend.classList.remove('disabled');
+        resend.textContent = '重新发送';
+        return;
+      }
+      resend.textContent = '重新发送(' + left + 's)';
+    }, 1000);
+  }
+
+  $('send').addEventListener('click', function () {
+    var v = phone.value.trim();
+    if (!/^1\d{10}$/.test(v)) {
+      setMsg('请输入正确的 11 位手机号');
+      phone.focus();
+      return;
+    }
+    setMsg('');
+    /* 模拟发送：不调用任何短信服务 */
+    sentTo.textContent = '验证码已发送至 ' + v.slice(0, 3) + '****' + v.slice(7);
+    $('step-code').hidden = false;
+    code.value = '';
+    code.focus();
+    startCountdown();
+  });
+
+  resend.addEventListener('click', function (e) {
+    e.preventDefault();
+    if (resend.classList.contains('disabled')) return;
+    sentTo.textContent = '验证码已重新发送';
+    setMsg('');
+    code.focus();
+    startCountdown();
+  });
+
+  function deriveKey(pin) {
+    var enc = new TextEncoder();
+    return crypto.subtle
+      .importKey('raw', enc.encode(pin), 'PBKDF2', false, ['deriveKey'])
+      .then(function (base) {
+        return crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: enc.encode(SALT), iterations: ITER, hash: 'SHA-256' },
+          base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']
+        );
+      });
+  }
+
+  function openDb() {
+    return new Promise(function (resolve, reject) {
+      var req = indexedDB.open('gate', 1);
+      req.onupgradeneeded = function () { req.result.createObjectStore('kv'); };
+      req.onsuccess = function () { resolve(req.result); };
+      req.onerror = function () { reject(req.error); };
+    });
+  }
+
+  function saveCode(v) {
+    return openDb().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        var tx = db.transaction('kv', 'readwrite');
+        tx.objectStore('kv').put(v, 'code');
+        tx.oncomplete = function () { db.close(); resolve(); };
+        tx.onerror = function () { db.close(); reject(tx.error); };
+      });
+    });
+  }
+
+  function checkCode(pin) {
+    return deriveKey(pin).then(function (key) {
+      return fetch('_vault/__check.bin', { cache: 'no-store' })
+        .then(function (res) {
+          if (!res.ok) throw new Error('校验文件缺失');
+          return res.arrayBuffer();
+        })
+        .then(function (buf) {
+          if (buf.byteLength < 13) return false;
+          return crypto.subtle
+            .decrypt(
+              { name: 'AES-GCM', iv: new Uint8Array(buf, 0, 12) },
+              key,
+              new Uint8Array(buf, 12)
+            )
+            .then(function () { return true; }, function () { return false; });
+        });
+    });
+  }
+
+  function registerSw() {
+    if (!('serviceWorker' in navigator)) {
+      return Promise.reject(new Error('当前浏览器不支持 Service Worker'));
+    }
+    return navigator.serviceWorker.register('./sw.js', { scope: './' })
+      .then(function () { return navigator.serviceWorker.ready; })
+      .then(function () {
+        if (navigator.serviceWorker.controller) return;
+        return new Promise(function (resolve, reject) {
+          var timer = setTimeout(function () {
+            reject(new Error('页面接管超时，请刷新后重试'));
+          }, 3000);
+          navigator.serviceWorker.addEventListener('controllerchange', function () {
+            clearTimeout(timer);
+            resolve();
+          }, { once: true });
+        });
+      });
+  }
+
+  var busy = false;
+
+  function doVerify() {
+    if (busy) return;
+    var v = code.value.trim();
+    if (v.length !== 4) {
+      setMsg('请输入收到的 4 位验证码');
+      code.focus();
+      return;
+    }
+    if (!window.crypto || !crypto.subtle || !window.indexedDB) {
+      setMsg('当前浏览器环境不支持，请使用新版浏览器或 HTTPS 访问');
+      return;
+    }
+    busy = true;
+    $('verify').disabled = true;
+    setMsg('验证中…');
+    checkCode(v)
+      .then(function (ok) {
+        if (!ok) {
+          setMsg('验证码不正确，请重新输入');
+          code.select();
+          return null;
+        }
+        return saveCode(v).then(registerSw);
+      })
+      .then(function (done) {
+        if (done === null) return;
+        location.replace('./index.html');
+      })
+      .catch(function (err) {
+        setMsg('验证失败：' + (err && err.message ? err.message : '未知错误'));
+      })
+      .then(function () {
+        busy = false;
+        $('verify').disabled = false;
+      });
+  }
+
+  $('verify').addEventListener('click', doVerify);
+  code.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') doVerify();
+  });
+})();
+</script>
+</body>
+</html>
