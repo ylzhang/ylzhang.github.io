@@ -9,14 +9,21 @@
       <url>https://blog.zhangky.com/images/logo.svg</url>
       <link>https://blog.zhangky.com/images/logo.svg</link>
     </image>
-    <generator>Hugo -- 0.160.1</generator>
+    <generator>Hugo -- 0.171.0</generator>
     <language>zh-cn</language>
-    <lastBuildDate>Fri, 30 Oct 2026 09:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 07:00:00 +0800</lastBuildDate>
     <atom:link href="https://blog.zhangky.com/categories/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Technology</title>
+      <link>https://blog.zhangky.com/categories/technology/</link>
+      <pubDate>Sat, 05 Dec 2026 07:00:00 +0800</pubDate>
+      <guid>https://blog.zhangky.com/categories/technology/</guid>
+      <description></description>
+    </item>
     <item>
       <title>商业</title>
       <link>https://blog.zhangky.com/categories/%E5%95%86%E4%B8%9A/</link>
-      <pubDate>Fri, 30 Oct 2026 09:00:00 +0800</pubDate>
+      <pubDate>Wed, 02 Dec 2026 08:30:00 +0800</pubDate>
       <guid>https://blog.zhangky.com/categories/%E5%95%86%E4%B8%9A/</guid>
       <description></description>
     </item>
@@ -39,13 +46,6 @@
       <link>https://blog.zhangky.com/categories/%E9%9A%8F%E7%AC%94/</link>
       <pubDate>Wed, 05 Aug 2026 22:00:00 +0800</pubDate>
       <guid>https://blog.zhangky.com/categories/%E9%9A%8F%E7%AC%94/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Technology</title>
-      <link>https://blog.zhangky.com/categories/technology/</link>
-      <pubDate>Mon, 01 Jun 2026 08:00:00 +0800</pubDate>
-      <guid>https://blog.zhangky.com/categories/technology/</guid>
       <description></description>
     </item>
     <item>

@@ -9,10 +9,57 @@
       <url>https://blog.zhangky.com/images/logo.svg</url>
       <link>https://blog.zhangky.com/images/logo.svg</link>
     </image>
-    <generator>Hugo -- 0.160.1</generator>
+    <generator>Hugo -- 0.171.0</generator>
     <language>zh-cn</language>
-    <lastBuildDate>Fri, 30 Oct 2026 09:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 07:00:00 +0800</lastBuildDate>
     <atom:link href="https://blog.zhangky.com/tags/%E7%AE%A1%E7%90%86/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>你的编程 Agent 让你成了管理者</title>
+      <link>https://blog.zhangky.com/posts/2026/12/2026-12-05-coding-agents-made-you-a-manager/</link>
+      <pubDate>Sat, 05 Dec 2026 07:00:00 +0800</pubDate>
+      <guid>https://blog.zhangky.com/posts/2026/12/2026-12-05-coding-agents-made-you-a-manager/</guid>
+      <description>&lt;p&gt;&lt;img alt=&#34;封面：Your coding agents made you a manager&#34; loading=&#34;lazy&#34; src=&#34;https://blog.zhangky.com/images/posts/2026/12/coding-agents-made-you-a-manager-cover.png&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;封面图：原文标题卡，右侧是“you”管理多个“agent”的组织架构图。&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;编者按&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;本文是 Addy Osmani（@addyosmani，X 个人简介为 “Claude Code @anthropicai”）于 2026 年 11 月 8 日 15:32（北京时间，Asia/Shanghai）在 X 上发布的长文，原标题为 &lt;em&gt;Your coding agents made you a manager&lt;/em&gt;（你的编程 Agent 让你成了管理者）。&lt;/p&gt;
+&lt;p&gt;文章的核心主张是：如果你整天都在和编程 Agent（智能体）打交道，你其实已经在做管理——挑选任务、写指令、委派、跟进、评估结果、决定什么可以发布；而从 Agent 身上获益最多的工程师，未必是最擅长提示词工程的人，而是学会了管理的人。作者说明，他所说的“管理”指的是“通过促成他人的工作，产出好的结果”，并不是劝读者去做管理者，也不是说 Agent 能替代管理者或同事。&lt;/p&gt;
+&lt;p&gt;全文按影响大小排列为 12 个小节，每节先给出“最佳实践”和“反模式”：给 Agent 一种检查自己工作的方式；设定清晰的上下文；让每一次纠正都能累积；让它自己决定，只强制那些不能通融的事；在它动手之前先定计划；及早纠偏，快速重来；委派任务，绝不委派判断；设计一场不需要你盯着的运行；扩展验证，而不是扩展注意力；决定什么不该做；这个类比在哪里失效；你不需要那个头衔。文中以 Claude Code 的具体功能作为例子，包括 /goal、Stop hook、/code-review、/batch、/rewind、CLAUDE.md 等。&lt;/p&gt;
+&lt;p&gt;文中出现的外部参照包括：Claude Code 最佳实践指南、Andy Grove 的《High Output Management》、Netflix 的“context, not control”，以及一项沃顿商学院关于“认知投降”的研究。其中只有 Claude Code 最佳实践指南和作者自己此前的两篇博客附有链接；沃顿研究、Grove 的书和 Netflix 的说法均未附出处。作者“大多数日子里会跑四五个后台 Agent”等说法，是他本人的经验描述。此处仅为介绍，未作独立核实。以下是全文翻译。&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;管理 Agent 的技能，基本上就是管理团队的技能，而且你不必当上管理者才能学会这些技能。&lt;/em&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>你的野心，才是 Agent 的瓶颈</title>
+      <link>https://blog.zhangky.com/posts/2026/12/2026-12-03-ambition-agent-bottleneck/</link>
+      <pubDate>Thu, 03 Dec 2026 09:00:00 +0800</pubDate>
+      <guid>https://blog.zhangky.com/posts/2026/12/2026-12-03-ambition-agent-bottleneck/</guid>
+      <description>&lt;p&gt;&lt;img alt=&#34;封面：Your Ambition is your Agent&amp;rsquo;s Bottleneck&#34; loading=&#34;lazy&#34; src=&#34;https://blog.zhangky.com/images/posts/2026/12/ambition-agent-bottleneck-cover.png&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;封面：原文标题卡。右侧是 2x、5x、10x、100x——每一个零，都是一个新瓶颈。&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;今天的模型，也许已经能做成你目标的 10 倍、甚至 100 倍版本。挡住你的，常常不是模型做不到，而是你和模型都觉得「这不可能」。&lt;/p&gt;
+&lt;p&gt;一旦跨过这层低估，真正卡住你的就变成三件事：&lt;strong&gt;验证它做对了没有，决定值不值得上线，不够好就杀掉。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;作者：&lt;/strong&gt; Addy Osmani（&lt;a href=&#34;https://x.com/addyosmani&#34;&gt;@addyosmani&lt;/a&gt;）&lt;br&gt;
+&lt;strong&gt;原文发布时间：&lt;/strong&gt; 2026年12月2日 15:19（北京时间，UTC+8）&lt;br&gt;
+&lt;strong&gt;原文链接：&lt;/strong&gt; &lt;a href=&#34;https://x.com/addyosmani/status/2128026328871952420&#34;&gt;https://x.com/addyosmani/status/2128026328871952420&lt;/a&gt;&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;编者按：本文改写自 Anthropic 的 Addy Osmani 所写 X 长文《Your Ambition is your Agent&amp;rsquo;s Bottleneck.》。不是逐句翻译，而是把原文里的判断、框架和可执行做法收紧重写，方便产品和工程团队直接拿去用。文中数据、案例和主张均来自原文。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;先看这几条&#34;&gt;先看这几条&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;90 天压到 30 天，听起来像有野心，多半只是旧计划打了 3 折。先问：为什么不能三天做完？&lt;/li&gt;
+&lt;li&gt;你给 Agent（智能体）的任务，就是你能发现其能力的天花板。只让它做小事，半年后你就会觉得它「只适合做小事」。&lt;/li&gt;
+&lt;li&gt;10 倍生产已经不难。真正要追的是 &lt;strong&gt;10 倍经过验证的生产&lt;/strong&gt;。&lt;/li&gt;
+&lt;li&gt;估时除以 30，不要承诺那个日期，只问「怎样才能在那天完成」。答案会掉进三堆：真实约束、继承约束、验证缺口。&lt;/li&gt;
+&lt;li&gt;多数人实际停在 2x，却以为自己已经在 10x。于是从不建设验证，最后得出「AI 只会产 slop（粗制滥造的产出）」。&lt;/li&gt;
+&lt;li&gt;可以跳级，但不能跳过检查。回滚率（revert rate）一往上爬，就先补检查，再加下一个零。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;你选择不建造的东西，才是产品。&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;换了电动机车间还是旧的&#34;&gt;换了电动机，车间还是旧的&lt;/h2&gt;
+&lt;p&gt;大约 1900 年，美国工厂开始把蒸汽机换成电动机，却保留旧的传动轴、皮带和多层车间。生产率几乎没变。直到 1920 年代，工厂才按「一机一电机」、单层、按工作流来重建。经济史学家 Paul David 后来用这个例子解释，为什么计算机当时也没有进入生产率统计。&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&#34;约 1900 年：蒸汽机拆了，电机装上，传动轴和皮带还在&#34; loading=&#34;lazy&#34; src=&#34;https://blog.zhangky.com/images/posts/2026/12/ambition-agent-bottleneck-factory.jpg&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;约 1900 年：蒸汽机拆了，电动机装上，旧的传动轴、皮带和楼层布局还在。&lt;/em&gt;&lt;/p&gt;</description>
+    </item>
     <item>
       <title>《原则》之后：AI 时代 FDE 被吹爆，不见得是什么好事</title>
       <link>https://blog.zhangky.com/posts/2026/10/2026-10-30-pltr-fde-04-principles-ai-hype/</link>

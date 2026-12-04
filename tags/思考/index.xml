@@ -9,7 +9,7 @@
       <url>https://blog.zhangky.com/images/logo.svg</url>
       <link>https://blog.zhangky.com/images/logo.svg</link>
     </image>
-    <generator>Hugo -- 0.160.1</generator>
+    <generator>Hugo -- 0.171.0</generator>
     <language>zh-cn</language>
     <lastBuildDate>Sat, 04 Jul 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://blog.zhangky.com/tags/%E6%80%9D%E8%80%83/index.xml" rel="self" type="application/rss+xml" />
@@ -661,7 +661,8 @@
 &lt;p&gt;而截至发稿，事情已经从哀悼升级为抢人。Google DeepMind 的 Omar Sanseviero 直接在 X 上向 Qwen 团队公开喊话&lt;sup id=&#34;fnref:6&#34;&gt;&lt;a href=&#34;#fn:6&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;6&lt;/a&gt;&lt;/sup&gt;：&lt;/p&gt;
 &lt;p&gt;&lt;img alt=&#34;Google DeepMind 向 Qwen 团队抛出橄榄枝&#34; loading=&#34;lazy&#34; src=&#34;https://blog.zhangky.com/images/posts/2026/03/2026-03-06_135641_deepmind_qwen.png&#34;&gt;&lt;/p&gt;
 &lt;blockquote&gt;
-&lt;p&gt;Qwen friends: if any of you want a new home to build great models and contribute to the open models ecosystem, please reach out!&lt;/p&gt;</description>
+&lt;p&gt;Qwen friends: if any of you want a new home to build great models and contribute to the open models ecosystem, please reach out!&lt;/p&gt;
+&lt;/blockquote&gt;</description>
     </item>
     <item>
       <title>千问团队离职风波：一个管理者应该看到什么</title>

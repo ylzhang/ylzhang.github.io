@@ -9,7 +9,7 @@
       <url>https://blog.zhangky.com/images/logo.svg</url>
       <link>https://blog.zhangky.com/images/logo.svg</link>
     </image>
-    <generator>Hugo -- 0.160.1</generator>
+    <generator>Hugo -- 0.171.0</generator>
     <language>zh-cn</language>
     <lastBuildDate>Wed, 05 Aug 2026 22:00:00 +0800</lastBuildDate>
     <atom:link href="https://blog.zhangky.com/categories/%E9%9A%8F%E7%AC%94/index.xml" rel="self" type="application/rss+xml" />
@@ -47,30 +47,30 @@
 &lt;p&gt;这个定义的精妙之处在于，它将原本分散的概念——Prompt Engineering、Agent Framework、Tool Use、Memory Management、Evaluation——统一到了一个更宏观的架构视角下。&lt;/p&gt;
 &lt;p&gt;更重要的是，她指出了Harness工程与传统Agent框架的区别：&lt;/p&gt;
 &lt;table&gt;
-  &lt;thead&gt;
-      &lt;tr&gt;
-          &lt;th&gt;维度&lt;/th&gt;
-          &lt;th&gt;传统Agent框架&lt;/th&gt;
-          &lt;th&gt;Harness工程&lt;/th&gt;
-      &lt;/tr&gt;
-  &lt;/thead&gt;
-  &lt;tbody&gt;
-      &lt;tr&gt;
-          &lt;td&gt;核心公式&lt;/td&gt;
-          &lt;td&gt;agent = LLM + memory + tools + planning + action&lt;/td&gt;
-          &lt;td&gt;额外加入workflow design, evaluation, permission control, persistent state&lt;/td&gt;
-      &lt;/tr&gt;
-      &lt;tr&gt;
-          &lt;td&gt;设计理念&lt;/td&gt;
-          &lt;td&gt;Prompt模板&lt;/td&gt;
-          &lt;td&gt;运行时系统设计&lt;/td&gt;
-      &lt;/tr&gt;
-      &lt;tr&gt;
-          &lt;td&gt;类比&lt;/td&gt;
-          &lt;td&gt;IDE&lt;/td&gt;
-          &lt;td&gt;操作系统&lt;/td&gt;
-      &lt;/tr&gt;
-  &lt;/tbody&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th&gt;维度&lt;/th&gt;
+					&lt;th&gt;传统Agent框架&lt;/th&gt;
+					&lt;th&gt;Harness工程&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td&gt;核心公式&lt;/td&gt;
+					&lt;td&gt;agent = LLM + memory + tools + planning + action&lt;/td&gt;
+					&lt;td&gt;额外加入workflow design, evaluation, permission control, persistent state&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;设计理念&lt;/td&gt;
+					&lt;td&gt;Prompt模板&lt;/td&gt;
+					&lt;td&gt;运行时系统设计&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;类比&lt;/td&gt;
+					&lt;td&gt;IDE&lt;/td&gt;
+					&lt;td&gt;操作系统&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
 &lt;/table&gt;
 &lt;p&gt;这个类比不是随便说的。Lilian Weng明确指出，Harness的设计应该参考操作系统的工程实践：&lt;/p&gt;</description>
     </item>

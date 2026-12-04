@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>笔记 on Z&#39;s Blog</title>
+    <link>https://blog.zhangky.com/tags/%E7%AC%94%E8%AE%B0/</link>
+    <description>Recent content in 笔记 on Z&#39;s Blog</description>
+    <image>
+      <title>Z&#39;s Blog</title>
+      <url>https://blog.zhangky.com/images/logo.svg</url>
+      <link>https://blog.zhangky.com/images/logo.svg</link>
+    </image>
+    <generator>Hugo -- 0.171.0</generator>
+    <language>zh-cn</language>
+    <lastBuildDate>Fri, 04 Dec 2026 09:30:00 +0800</lastBuildDate>
+    <atom:link href="https://blog.zhangky.com/tags/%E7%AC%94%E8%AE%B0/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>如何把 AI Agent 用到“危险地好”</title>
+      <link>https://blog.zhangky.com/posts/2026/12/2026-12-04-dangerously-good-ai-agents/</link>
+      <pubDate>Fri, 04 Dec 2026 09:30:00 +0800</pubDate>
+      <guid>https://blog.zhangky.com/posts/2026/12/2026-12-04-dangerously-good-ai-agents/</guid>
+      <description>&lt;p&gt;&lt;img alt=&#34;原文封面：一个人的侧影，头顶被拉开成一个文件抽屉，抽屉里的标签依次为 AGENTS.md、me.md、voice.md、taste.md、SKILL.md、evals/&#34; loading=&#34;lazy&#34; src=&#34;https://blog.zhangky.com/images/posts/2026/12/dangerously-good-ai-agents-cover.png&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;封面：原文封面图。&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;副题：Claude、Grok Bot、Gemini 等&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;编者按&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;本文是创业点子播客 Startup Ideas Podcast 主持人、Late Checkout 首席执行官 Greg Isenberg（@gregisenberg）于 2026 年 12 月 4 日 01:48（北京时间，Asia/Shanghai）在 X 上发布的长文（X Article），原标题为 &lt;em&gt;How to get dangerously good with AI agents (Claude, Grok Bot, Gemini etc)&lt;/em&gt;，页面标注阅读时长约 26 分钟。&lt;/p&gt;
+&lt;p&gt;这是一份从零开始搭建 AI agent 工作方式的操作指南。作者的核心判断是：&lt;strong&gt;大多数人每天都在用 AI，却只发挥了它的一小部分能力；真正拉开差距的人用的是同样的模型，区别在于他们围绕模型搭建了一套配置&lt;/strong&gt;——如何给它写任务说明、一份它能读取的记忆、为重复工作写下的说明，以及检验它是否有效的方法。全文分为开篇的工具选择和七个部分，另附一段可直接粘贴、让 agent 协助完成搭建的提示词：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;先选 agent 住在哪里：&lt;/strong&gt; 在本地文件夹中运行的工具（Claude Code、Codex，以及 Hermes Agent、OpenClaw 等开源选项），或在云端运行的工具（作者称 Grok Bot 是他个人的最爱），并说明两者之间如何对应；&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;1. 像对待新员工一样给它写任务说明：&lt;/strong&gt; 一个五栏模板（目标、背景、完成的样子、避免、检查你的工作），最后要求 agent 在开始前最多问五个问题；&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;2. 给它一份记忆：&lt;/strong&gt; 一个由 AGENTS.md、me.md、voice.md、facts.md、decisions.md 等纯文本文件组成的 brain/ 文件夹，以及让它持续更新、每周清理、用交接文件避免“上下文腐烂”的做法；&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;3. 写你自己的技能：&lt;/strong&gt; 把和 agent 一起做过一次并纠正到满意的工作，整理成一页的 SKILL.md；&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;4. 用评估（eval）来测试它：&lt;/strong&gt; 作者称这是“最重要的部分”。先回看最近三十次运行，收集约二十个真实案例，用通过/失败问题打分，再把“改一处、跑评估、分数上升才保留”的循环交给 agent，最多重复 20 次；&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;5. 打磨你的品味和你的主动性：&lt;/strong&gt; 用 taste.md 记录好坏标准，记录工作中的烦心事，并事先规定 agent 哪些事可以自己决定；&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;6. 同时运行不止一个 agent：&lt;/strong&gt; 管理者 agent 分派任务，另一个模型负责审查，你只读一份汇总；&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;7. 连接你的工具，并把它放到日程上：&lt;/strong&gt; 从邮件和日历的只读访问开始，设置晨间简报和夜间复盘两个例行任务（routine）。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;作者在结尾写道：如果只做一件事，就今天建好记忆文件夹。原文开头称这是“事实上的”AI agent 使用指南，读完“大概就能比 99.9% 的人更好地使用 AI”，并称这是创业、求职或加薪时“眼下大概最重要的技能”；后文还提到“顶级套餐每个每月两三百美元”。这些都是作者本人的说法，原文没有附出处或数据依据，这里只作介绍，未作独立核实。以下是全文翻译。&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>当 Agent 把活干完，你还怎么独立思考？</title>
+      <link>https://blog.zhangky.com/posts/2026/12/2026-12-01-agent-critical-thinking/</link>
+      <pubDate>Tue, 01 Dec 2026 08:00:00 +0800</pubDate>
+      <guid>https://blog.zhangky.com/posts/2026/12/2026-12-01-agent-critical-thinking/</guid>
+      <description>&lt;p&gt;&lt;img alt=&#34;封面：Critical thinking when agents do the work&#34; loading=&#34;lazy&#34; src=&#34;https://blog.zhangky.com/images/posts/2026/12/agent-critical-thinking-cover.png&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;封面图：原文标题卡，右侧是「卸载 — 让渡 — 投降」光谱。&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;批判性思维不会自动发生。模型越强，明显错误越少，输出也越像样——于是你越来越懒得再看第二眼。Anthropic 的 Addy Osmani 写道：你必须把批判性思维嵌进日常，因为默认情况下，没有谁会替你做这件事。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;作者：&lt;/strong&gt; Addy Osmani（&lt;a href=&#34;https://x.com/addyosmani&#34;&gt;@addyosmani&lt;/a&gt;）&lt;br&gt;
+&lt;strong&gt;原文发布时间：&lt;/strong&gt; 2026年11月3日 15:01（北京时间，UTC+8）&lt;br&gt;
+&lt;strong&gt;原文链接：&lt;/strong&gt; &lt;a href=&#34;https://x.com/addyosmani/status/2117512471930167377&#34;&gt;https://x.com/addyosmani/status/2117512471930167377&lt;/a&gt;&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;本文为 X 长文《Critical thinking when agents do the work》的全文翻译，非摘要。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;hr&gt;
+&lt;p&gt;从前，批判性思维被教成这样：带着谦逊的好奇，再配上适度的怀疑，去面对新信息——先听不同的看法，再形成自己的判断。&lt;/p&gt;
+&lt;p&gt;这一点到今天依然成立。可越来越常见的是：我日常里已经没什么东西会逼我去批判性思考了，因为大量工作都经由 Agent（智能体）完成。&lt;/p&gt;
+&lt;p&gt;写给那些已经彻底拥抱 agentic 工作流（并行跑多个会话，并期待模型会越来越好）的工程师和产品人，我先说清楚：&lt;strong&gt;我非常喜欢这些工具。写这篇文章，不是为了劝你们少用 Agent。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;我的目的，是帮你在一个「什么都能丢给 Agent」的世界里，把批判性思维保住。&lt;/p&gt;
+&lt;p&gt;过去，我们大部分的认知处理和审美判断，发生在「提问」和「得到答案」之间的那一段空隙里。现在，这段空隙只能用秒来计。&lt;/p&gt;
+&lt;p&gt;你越是使用 agentic 工作流，这件事就越难——但难的方式和很多人预想的不同：模型越强，明显错误的比例就越低。很多（或许是大多数？）输出写得漂亮、大体正确，却不再要求你再看一眼。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;就算你同时跑着很多个 Agent，盯着输出的眼睛，也还是只有一双。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;你必须把批判性思维嵌进自己的日常，因为默认情况下，没有谁会替你做这件事。&lt;/p&gt;
+&lt;p&gt;这件事之所以难以自我纠正，有一部分原因是：agentic 工作流让人舒服。在忙碌的一天里，快速、悦人、常常还正确的答案，会让人松一口气——也正因为如此，警惕才那么容易松懈。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;卸载让渡与投降&#34;&gt;卸载、让渡与投降&lt;/h2&gt;
+&lt;p&gt;跟别人谈这件事时，我会把它描述成一条光谱：&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;最上端：认知卸载（cognitive offloading）&lt;/strong&gt;——把任务委托给 AI，但结果的所有权仍在你手里。我整天都在这么做。你也应该这么做。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;中间：让渡（deferral）&lt;/strong&gt;——工具的输出变成了你的新输入；那个结果不再是一个待检验的假说。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;最底端：认知投降（cognitive surrender）&lt;/strong&gt;——AI 的输出悄悄变成了你自己的想法，你觉得没必要再去核对。&lt;/p&gt;
+&lt;p&gt;「认知投降」这一术语，由沃顿商学院的 &lt;a href=&#34;https://ssrn.com/abstract_id=6097646&#34;&gt;Steven Shaw 和 Gideon Nave&lt;/a&gt; 提出。它恰好对上了我所看到的现象：随着信任（或者懒）增加，人们会沿着光谱往下滑。&lt;/p&gt;
+&lt;p&gt;这种转变很少被当场察觉，因为每一步都是渐进的，而且看起来都合情合理。上一个答案你认真读过了，于是下一个就略读一下；再下一个，你只扫一眼骨架。然后有人问起某一行，你解释不出来——即便有 Agent 帮忙，也解释不出来。&lt;/p&gt;
+&lt;p&gt;这就是认知投降。认知债务（cognitive debt）就是这样一点点积累起来的。它通常要等到你试图调用系统的心智模型、却发现这个模型并不存在时，才会被发现。&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

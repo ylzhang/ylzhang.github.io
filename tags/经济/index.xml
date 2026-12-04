@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>经济 on Z&#39;s Blog</title>
+    <link>https://blog.zhangky.com/tags/%E7%BB%8F%E6%B5%8E/</link>
+    <description>Recent content in 经济 on Z&#39;s Blog</description>
+    <image>
+      <title>Z&#39;s Blog</title>
+      <url>https://blog.zhangky.com/images/logo.svg</url>
+      <link>https://blog.zhangky.com/images/logo.svg</link>
+    </image>
+    <generator>Hugo -- 0.171.0</generator>
+    <language>zh-cn</language>
+    <lastBuildDate>Wed, 02 Dec 2026 08:30:00 +0800</lastBuildDate>
+    <atom:link href="https://blog.zhangky.com/tags/%E7%BB%8F%E6%B5%8E/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>软件吞噬了世界，如今它正在饿死</title>
+      <link>https://blog.zhangky.com/posts/2026/12/2026-12-02-software-ate-the-world/</link>
+      <pubDate>Wed, 02 Dec 2026 08:30:00 +0800</pubDate>
+      <guid>https://blog.zhangky.com/posts/2026/12/2026-12-02-software-ate-the-world/</guid>
+      <description>&lt;p&gt;&lt;img alt=&#34;软件吞噬了世界，如今它正在饿死&#34; loading=&#34;lazy&#34; src=&#34;https://blog.zhangky.com/images/posts/2026/12/software-ate-the-world-cover.png&#34;&gt;&lt;/p&gt;
+&lt;p&gt;副题：软件万岁。软件亿万富翁，安息吧。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;编者按&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;本文是 Tiny 联合创始人、书籍《Never Enough》作者 Andrew Wilkinson（@awilkinson）于 2026 年 12 月 1 日 00:07（北京时间，Asia/Shanghai）在 X 上发布的长文，原标题为 &lt;em&gt;Software Ate the World. Now It&amp;rsquo;s Starving to Death.&lt;/em&gt; 推文导语为 “Long Live Software. RIP Software Billionaires.”。&lt;/p&gt;
+&lt;p&gt;作者以自己过去二十年创办、收购并持有软件公司的经历为背景，讨论生成式 AI 对软件行业利润率、护城河和定价模式的影响。他的核心判断是：软件本身不会消失，但做软件的利润、壁垒和财富正在消失。文中列出的主要数据和案例包括：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Stack Overflow 每月提问量较峰值下降约 99%，从每月超过 20 万条降至约 1,400 条；&lt;/li&gt;
+&lt;li&gt;Chegg 裁员三分之二，约 140 亿美元市值回落约 99%，股价在约 1 美元交易；Jasper 曾以 15 亿美元估值融资；Accel 支持的 Rocket 在追逐 5 亿美元估值时宣布关停；&lt;/li&gt;
+&lt;li&gt;文称 Anthropic 推出 Claude Cowork 及面向销售、财务、法律和数据的 11 个开源插件后，有记者在不到 10 分钟内做出可用的 Monday.com 看板克隆，随后 48 小时内 SaaS 市值蒸发 2,850 亿美元；Claude Code 则“几乎一夜之间”拿下企业 AI 编程支出的一半以上；&lt;/li&gt;
+&lt;li&gt;工程师 Brandon Thomas 用 Claude 约 10 天做出 Adobe 七款旗舰应用的开源 Rust 克隆（项目 ArtCraft），PhotoCraft 迅速获得数万 GitHub star；文中转述批评称其约为 Photoshop 的 60%，并据此写道，这相当于用 10 天复现了 Adobe 约 2,000 亿美元帝国的六成；&lt;/li&gt;
+&lt;li&gt;文称 Fable 5.2 用约 50 小时从零重建了带公式和数据透视表的 Excel（经由 @MatthewBerman），并按“该改进速度简单保持下去”外推：2027 年 7 小时、2028 年 57 分钟、2029 年 8 分钟、2030 年 1 分钟、2031 年 8 秒；&lt;/li&gt;
+&lt;li&gt;在商业模式部分，作者以 B2B 软件长期按席位每月约 100 美元收费为对照，推演“一名管理者监督 5 个 AI agent、完成 30 人团队的工作，从而取消 29 个席位”，并写道：当人类退出循环，90% 的“界面”将不再需要存在；同时回顾 Google 对“纽约酒店”类搜索从 2010 年导向 TripAdvisor，到 2020 年在结果页顶部展示自有预订组件的变化。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;文中数据、案例与判断均出自原文，原文几乎未附原始出处链接，此处仅为介绍，未作独立核实。以下是全文翻译。&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>
