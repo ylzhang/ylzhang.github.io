@@ -20,21 +20,24 @@
       <guid>https://blog.zhangky.com/posts/2026/12/2026-12-04-dangerously-good-ai-agents/</guid>
       <description>&lt;p&gt;&lt;img alt=&#34;原文封面：一个人的侧影，头顶被拉开成一个文件抽屉，抽屉里的标签依次为 AGENTS.md、me.md、voice.md、taste.md、SKILL.md、evals/&#34; loading=&#34;lazy&#34; src=&#34;https://blog.zhangky.com/images/posts/2026/12/dangerously-good-ai-agents-cover.png&#34;&gt;&lt;/p&gt;
 &lt;p&gt;&lt;em&gt;封面：原文封面图。&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;副题：Claude、Grok Bot、Gemini 等&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;编者按&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;本文是创业点子播客 Startup Ideas Podcast 主持人、Late Checkout 首席执行官 Greg Isenberg（@gregisenberg）于 2026 年 12 月 4 日 01:48（北京时间，Asia/Shanghai）在 X 上发布的长文（X Article），原标题为 &lt;em&gt;How to get dangerously good with AI agents (Claude, Grok Bot, Gemini etc)&lt;/em&gt;，页面标注阅读时长约 26 分钟。&lt;/p&gt;
-&lt;p&gt;这是一份从零开始搭建 AI agent 工作方式的操作指南。作者的核心判断是：&lt;strong&gt;大多数人每天都在用 AI，却只发挥了它的一小部分能力；真正拉开差距的人用的是同样的模型，区别在于他们围绕模型搭建了一套配置&lt;/strong&gt;——如何给它写任务说明、一份它能读取的记忆、为重复工作写下的说明，以及检验它是否有效的方法。全文分为开篇的工具选择和七个部分，另附一段可直接粘贴、让 agent 协助完成搭建的提示词：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;先选 agent 住在哪里：&lt;/strong&gt; 在本地文件夹中运行的工具（Claude Code、Codex，以及 Hermes Agent、OpenClaw 等开源选项），或在云端运行的工具（作者称 Grok Bot 是他个人的最爱），并说明两者之间如何对应；&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;1. 像对待新员工一样给它写任务说明：&lt;/strong&gt; 一个五栏模板（目标、背景、完成的样子、避免、检查你的工作），最后要求 agent 在开始前最多问五个问题；&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;2. 给它一份记忆：&lt;/strong&gt; 一个由 AGENTS.md、me.md、voice.md、facts.md、decisions.md 等纯文本文件组成的 brain/ 文件夹，以及让它持续更新、每周清理、用交接文件避免“上下文腐烂”的做法；&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;3. 写你自己的技能：&lt;/strong&gt; 把和 agent 一起做过一次并纠正到满意的工作，整理成一页的 SKILL.md；&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;4. 用评估（eval）来测试它：&lt;/strong&gt; 作者称这是“最重要的部分”。先回看最近三十次运行，收集约二十个真实案例，用通过/失败问题打分，再把“改一处、跑评估、分数上升才保留”的循环交给 agent，最多重复 20 次；&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;5. 打磨你的品味和你的主动性：&lt;/strong&gt; 用 taste.md 记录好坏标准，记录工作中的烦心事，并事先规定 agent 哪些事可以自己决定；&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;6. 同时运行不止一个 agent：&lt;/strong&gt; 管理者 agent 分派任务，另一个模型负责审查，你只读一份汇总；&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;7. 连接你的工具，并把它放到日程上：&lt;/strong&gt; 从邮件和日历的只读访问开始，设置晨间简报和夜间复盘两个例行任务（routine）。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;作者在结尾写道：如果只做一件事，就今天建好记忆文件夹。原文开头称这是“事实上的”AI agent 使用指南，读完“大概就能比 99.9% 的人更好地使用 AI”，并称这是创业、求职或加薪时“眼下大概最重要的技能”；后文还提到“顶级套餐每个每月两三百美元”。这些都是作者本人的说法，原文没有附出处或数据依据，这里只作介绍，未作独立核实。以下是全文翻译。&lt;/p&gt;</description>
+&lt;p&gt;大多数人每天都在用 AI，却只发挥了它的一小部分能力。作者想说明的是：真正拉开差距的人用的是同样的模型，区别在于他们围绕模型搭建了一套配置——如何写任务说明、一份它能读取的记忆、为重复工作写下的技能，以及检验它是否有效的方法。&lt;/p&gt;
+&lt;p&gt;全文是一份从零开始的操作指南，重点分为七步：像对待新员工一样写任务说明；用纯文本文件给它一份记忆；把做对过一次的流程写成技能；用评估（eval）来测试并迭代；打磨品味和主动性；同时运行不止一个 agent；再把工具连上并放到日程里。&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;这是一份使用 AI agent、并从中获得更多价值的“事实上的”指南。如果你正在创办一家公司、想被录用，或者想加薪，这大概是眼下最重要的、值得学会的技能。&lt;/p&gt;
+&lt;p&gt;如果你能坚持读到这篇文章的最后，你使用 AI 的水平大概会超过 99.9% 的人。&lt;/p&gt;
+&lt;p&gt;大多数人每天都在用 AI，却仍然只得到它能力的一小部分。他们打开一个聊天窗口，输入一个问题，得到一个还不错的回答，然后继续往下走。&lt;/p&gt;
+&lt;p&gt;**真正获得优势的人，用的是同样的模型，但他们拥有的，是围绕模型的一套配置：**一种向它交代任务的方式、一份它能读取的记忆、为他们重复做的工作写下的说明，以及一种检验这一切是否有效的方法。&lt;/p&gt;
+&lt;p&gt;让我觉得奇怪的是，这些东西很少被讲清楚。你会听到有人说，你应该建一个记忆系统、写自己的技能、跑评估，然后没有人告诉你怎么做！！&lt;/p&gt;
+&lt;p&gt;所以，我写了这份如果我从零开始会希望拥有的指南。它有七个部分，每一部分都附有可以复制的提示词和文件。&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&#34;图 1：The edge is the setup around the model（优势在于围绕模型的那套配置）&#34; loading=&#34;lazy&#34; src=&#34;https://blog.zhangky.com/images/posts/2026/12/dangerously-good-ai-agents-setup.jpg&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;图 1：原文配图。“优势在于围绕模型的那套配置。”中间是“模型——别人用的也是同一个”，下方五个方框依次为：任务说明（你想要什么）、记忆（你知道什么）、技能（你怎么做事）、评估（你怎么检查）、品味（什么才算好）。&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;每个人都从中间那个相同的模型开始。它下面的五个方框，是这份指南的前五个部分；最后两个部分讲的是如何让这套配置更多地运转起来。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;首先选好你的-agent-住在哪里&#34;&gt;首先，选好你的 agent 住在哪里&lt;/h2&gt;
+&lt;p&gt;agent 工具有 2 类（这份指南对两类都适用）。&lt;/p&gt;
+&lt;p&gt;第一类在你自己的电脑上运行，位于一个文件夹里。Claude Code 和 Codex 就是这样工作的，你自己托管的开源选项也是，比如 Hermes Agent 和 OpenClaw。你能看到每一个文件，可以把全部内容放进 git，也可以让不同的模型指向同一个文件夹。这份指南里的大多数例子，是为这一类写的。&lt;/p&gt;
+&lt;p&gt;第二类在云端运行，你的笔记本电脑合上之后它仍然开着。Grok Bot 是眼下大多数人在讨论的那一个（也是我个人的最爱！！）。你给每个 bot 一个角色，它会保留自己的记忆；这些 bot 在一台云端电脑上工作；你还可以把其中几个放进一个群聊，让它们互相交接工作。&lt;/p&gt;
+&lt;p&gt;如果你走 Grok Bot 这条路，这份指南的各个部分可以很顺畅地对应过去。我放在 AGENTS.md 里的规则，放到 bot 的描述里。记忆文件夹变成 bot 的记忆，而且值得知道的是：每个 bot 保留自己的记忆，而技能在你所有的 bot 之间共享。这意味着，关于你和业务的事实，必须交给每一个需要它们的 bot，或者放在一个它们都能读取的共享文件里。日程安排在这里叫作 routine（例行任务）。而第六部分的并行配置，会变成一个群聊：一个 bot 负责分派工作，另一个 bot 唯一的工作是检查。&lt;/p&gt;</description>
     </item>
     <item>
       <title>当 Agent 把活干完，你还怎么独立思考？</title>
@@ -43,13 +46,8 @@
       <guid>https://blog.zhangky.com/posts/2026/12/2026-12-01-agent-critical-thinking/</guid>
       <description>&lt;p&gt;&lt;img alt=&#34;封面：Critical thinking when agents do the work&#34; loading=&#34;lazy&#34; src=&#34;https://blog.zhangky.com/images/posts/2026/12/agent-critical-thinking-cover.png&#34;&gt;&lt;/p&gt;
 &lt;p&gt;&lt;em&gt;封面图：原文标题卡，右侧是「卸载 — 让渡 — 投降」光谱。&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;批判性思维不会自动发生。模型越强，明显错误越少，输出也越像样——于是你越来越懒得再看第二眼。Anthropic 的 Addy Osmani 写道：你必须把批判性思维嵌进日常，因为默认情况下，没有谁会替你做这件事。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;作者：&lt;/strong&gt; Addy Osmani（&lt;a href=&#34;https://x.com/addyosmani&#34;&gt;@addyosmani&lt;/a&gt;）&lt;br&gt;
-&lt;strong&gt;原文发布时间：&lt;/strong&gt; 2026年11月3日 15:01（北京时间，UTC+8）&lt;br&gt;
-&lt;strong&gt;原文链接：&lt;/strong&gt; &lt;a href=&#34;https://x.com/addyosmani/status/2117512471930167377&#34;&gt;https://x.com/addyosmani/status/2117512471930167377&lt;/a&gt;&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;本文为 X 长文《Critical thinking when agents do the work》的全文翻译，非摘要。&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;p&gt;批判性思维不会自动发生。模型越强，明显错误越少，输出也越像样，人就越来越懒得再看第二眼。作者想说明的是：在大量工作已经交给 Agent 的情况下，你必须把批判性思维嵌进日常，因为默认没有谁会替你做这件事。&lt;/p&gt;
+&lt;p&gt;文章把这个问题写成一条光谱：最上端是认知卸载——把任务委托出去，但结果的所有权还在你手里；中间是让渡——工具的输出变成了你的新输入，不再被当成待检验的假说；最底端是认知投降——AI 的输出悄悄变成了你自己的想法。作者的重点不是少用 Agent，而是在「什么都能丢给 Agent」的世界里，用可执行的习惯把独立思考保住。&lt;/p&gt;
 &lt;hr&gt;
 &lt;p&gt;从前，批判性思维被教成这样：带着谦逊的好奇，再配上适度的怀疑，去面对新信息——先听不同的看法，再形成自己的判断。&lt;/p&gt;
 &lt;p&gt;这一点到今天依然成立。可越来越常见的是：我日常里已经没什么东西会逼我去批判性思考了，因为大量工作都经由 Agent（智能体）完成。&lt;/p&gt;
@@ -68,7 +66,10 @@
 &lt;p&gt;&lt;strong&gt;最底端：认知投降（cognitive surrender）&lt;/strong&gt;——AI 的输出悄悄变成了你自己的想法，你觉得没必要再去核对。&lt;/p&gt;
 &lt;p&gt;「认知投降」这一术语，由沃顿商学院的 &lt;a href=&#34;https://ssrn.com/abstract_id=6097646&#34;&gt;Steven Shaw 和 Gideon Nave&lt;/a&gt; 提出。它恰好对上了我所看到的现象：随着信任（或者懒）增加，人们会沿着光谱往下滑。&lt;/p&gt;
 &lt;p&gt;这种转变很少被当场察觉，因为每一步都是渐进的，而且看起来都合情合理。上一个答案你认真读过了，于是下一个就略读一下；再下一个，你只扫一眼骨架。然后有人问起某一行，你解释不出来——即便有 Agent 帮忙，也解释不出来。&lt;/p&gt;
-&lt;p&gt;这就是认知投降。认知债务（cognitive debt）就是这样一点点积累起来的。它通常要等到你试图调用系统的心智模型、却发现这个模型并不存在时，才会被发现。&lt;/p&gt;</description>
+&lt;p&gt;这就是认知投降。认知债务（cognitive debt）就是这样一点点积累起来的。它通常要等到你试图调用系统的心智模型、却发现这个模型并不存在时，才会被发现。&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://margaretstorey.com/blog/2026/02/09/cognitive-debt/&#34;&gt;Margaret-Anne Storey&lt;/a&gt; 写过，这在团队里会表现为对「共享系统理论」的理解逐渐被侵蚀。我也写过它在代码上的对应物——&lt;strong&gt;&lt;a href=&#34;https://addyosmani.com/blog/comprehension-debt/&#34;&gt;理解债务（comprehension debt）&lt;/a&gt;&lt;/strong&gt;，这个词由 Jeremy Twei 提出。&lt;/p&gt;
+&lt;p&gt;在当时，它完全看不见：代码库看起来干干净净，测试也都过了。直到你要对系统做一次改动，才发现已经没有人真正理解它了。同样的事，也会发生在你只看了一份战略文档或规格说明的目录，就签字放行的时候。&lt;/p&gt;
+&lt;p&gt;先说清楚：我不是在提倡做不到的事。要在脑子里维持一份大型现代代码库的完整心智模型，本来就不可能。Claude Code 团队曾公开说过，他们是按需重建理解的：需要理解某一部分时，就请 Claude 解释那一块，而不是把完整模型一直装在脑子里。&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

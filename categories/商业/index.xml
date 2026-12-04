@@ -19,19 +19,28 @@
       <pubDate>Wed, 02 Dec 2026 08:30:00 +0800</pubDate>
       <guid>https://blog.zhangky.com/posts/2026/12/2026-12-02-software-ate-the-world/</guid>
       <description>&lt;p&gt;&lt;img alt=&#34;软件吞噬了世界，如今它正在饿死&#34; loading=&#34;lazy&#34; src=&#34;https://blog.zhangky.com/images/posts/2026/12/software-ate-the-world-cover.png&#34;&gt;&lt;/p&gt;
-&lt;p&gt;副题：软件万岁。软件亿万富翁，安息吧。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;编者按&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;本文是 Tiny 联合创始人、书籍《Never Enough》作者 Andrew Wilkinson（@awilkinson）于 2026 年 12 月 1 日 00:07（北京时间，Asia/Shanghai）在 X 上发布的长文，原标题为 &lt;em&gt;Software Ate the World. Now It&amp;rsquo;s Starving to Death.&lt;/em&gt; 推文导语为 “Long Live Software. RIP Software Billionaires.”。&lt;/p&gt;
-&lt;p&gt;作者以自己过去二十年创办、收购并持有软件公司的经历为背景，讨论生成式 AI 对软件行业利润率、护城河和定价模式的影响。他的核心判断是：软件本身不会消失，但做软件的利润、壁垒和财富正在消失。文中列出的主要数据和案例包括：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Stack Overflow 每月提问量较峰值下降约 99%，从每月超过 20 万条降至约 1,400 条；&lt;/li&gt;
-&lt;li&gt;Chegg 裁员三分之二，约 140 亿美元市值回落约 99%，股价在约 1 美元交易；Jasper 曾以 15 亿美元估值融资；Accel 支持的 Rocket 在追逐 5 亿美元估值时宣布关停；&lt;/li&gt;
-&lt;li&gt;文称 Anthropic 推出 Claude Cowork 及面向销售、财务、法律和数据的 11 个开源插件后，有记者在不到 10 分钟内做出可用的 Monday.com 看板克隆，随后 48 小时内 SaaS 市值蒸发 2,850 亿美元；Claude Code 则“几乎一夜之间”拿下企业 AI 编程支出的一半以上；&lt;/li&gt;
-&lt;li&gt;工程师 Brandon Thomas 用 Claude 约 10 天做出 Adobe 七款旗舰应用的开源 Rust 克隆（项目 ArtCraft），PhotoCraft 迅速获得数万 GitHub star；文中转述批评称其约为 Photoshop 的 60%，并据此写道，这相当于用 10 天复现了 Adobe 约 2,000 亿美元帝国的六成；&lt;/li&gt;
-&lt;li&gt;文称 Fable 5.2 用约 50 小时从零重建了带公式和数据透视表的 Excel（经由 @MatthewBerman），并按“该改进速度简单保持下去”外推：2027 年 7 小时、2028 年 57 分钟、2029 年 8 分钟、2030 年 1 分钟、2031 年 8 秒；&lt;/li&gt;
-&lt;li&gt;在商业模式部分，作者以 B2B 软件长期按席位每月约 100 美元收费为对照，推演“一名管理者监督 5 个 AI agent、完成 30 人团队的工作，从而取消 29 个席位”，并写道：当人类退出循环，90% 的“界面”将不再需要存在；同时回顾 Google 对“纽约酒店”类搜索从 2010 年导向 TripAdvisor，到 2020 年在结果页顶部展示自有预订组件的变化。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;文中数据、案例与判断均出自原文，原文几乎未附原始出处链接，此处仅为介绍，未作独立核实。以下是全文翻译。&lt;/p&gt;</description>
+&lt;p&gt;作者的核心判断是：软件本身不会消失，但做软件的利润、壁垒和财富正在消失。他以自己过去二十年创办、收购并持有软件公司的经历为背景，讨论生成式 AI 如何削弱软件行业的利润率、护城河和按席位定价。&lt;/p&gt;
+&lt;p&gt;文中用来支撑这一判断的重点包括：Stack Overflow 每月提问量较峰值下降约 99%；Chegg 市值回落约 99%；有记者在不到 10 分钟内做出可用的 Monday.com 看板克隆后，文称 48 小时内 SaaS 市值蒸发 2,850 亿美元；工程师用约 10 天做出 Adobe 多款旗舰应用的开源克隆；以及用约 50 小时重建带公式和数据透视表的 Excel，并按该改进速度外推到未来几年。作者认为，当人类退出循环，大部分「界面」将不再需要存在，收益更可能集中在拥有廉价算力和分发入口的平台。文中数据、案例与判断均出自原文，原文几乎未附原始出处。&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;即使只是把这些字打出来，我都有点心虚。因为过去二十年，我一直在创办、收购并持有互联网和软件公司。&lt;/p&gt;
+&lt;p&gt;我热爱软件。我这辈子的事业，就是收购我所说的互联网上的“干洗店和洗车行”——那些赚钱、不起眼、拥有黏性经常性收入的软件公司——然后放手让它们自己复利增长。&lt;/p&gt;
+&lt;p&gt;整整二十年，SaaS 都是地球上最好的商业模式。高利润、客户被锁定、现金流可预期。整座私募股权帝国——Vista、Thoma Bravo、Constellation Software——把软件订阅当成无敌的、可对冲通胀的收费站，由此积累了数百亿美元的财富。&lt;/p&gt;
+&lt;p&gt;而现在？我认为，作为一个品类，软件基本上已经结束了。&lt;/p&gt;
+&lt;p&gt;我们就像一群肖像画家，而相机刚刚问世。&lt;/p&gt;
+&lt;p&gt;十五年前，Marc Andreessen 有一句著名的话：软件正在吞噬世界。&lt;/p&gt;
+&lt;p&gt;很快，OpenAI、Anthropic 和 Google 就会把软件吞噬掉。&lt;/p&gt;
+&lt;p&gt;投资人 Brad Gerstner 最近分享了一个眼下做投资的简单心智模型：&lt;strong&gt;“你要持有那些会随着模型变聪明而变得更好的生意。”&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;听到这句话时，我愣住了。&lt;/p&gt;
+&lt;p&gt;先停下来想一想。当 AI 模型能做的事情越来越多，到底哪些软件生意真的会因此变得更好？&lt;/p&gt;
+&lt;p&gt;我环顾软件行业里大约 95% 的公司，能想到的并不多。&lt;/p&gt;
+&lt;p&gt;每次我在饭局上提起这件事，创始人朋友们马上就会列举各种不会消失的东西——老客户永远不取消的僵尸订阅、财富 500 强里的臃肿软件、极端合规的缝隙市场，或者没人敢碰的、已有 40 年历史的大型机代码。&lt;/p&gt;
+&lt;p&gt;然后他们总会用同一句话收尾：“放轻松。当年也有人说流媒体会杀死黑胶，可唱片店到现在还在啊！”&lt;/p&gt;
+&lt;p&gt;没错。区别在于：1995 年，那家连锁唱片店的老板还坐着私人飞机到处飞。今天，他开的是一辆破旧的福特 Taurus（Ford Taurus）。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;软件并不会消失——事实上，软件只会比以往任何时候都更多。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;正在死去的，是利润率、护城河，以及靠做软件发家的那些人的财富。&lt;/strong&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;功能而不是产品&#34;&gt;功能，而不是产品&lt;/h2&gt;
+&lt;p&gt;你甚至不必费力眺望未来，就能看到这一切正在发生。只需看看过去两年留下的残骸：OpenAI 和 Anthropic 随手推出的一些小产品更新，就把市值数十亿美元的公司、炙手可热的风投赛道，以及上市 SaaS 宠儿，变成了一个个复选框。&lt;/p&gt;</description>
     </item>
     <item>
       <title>《原则》之后：AI 时代 FDE 被吹爆，不见得是什么好事</title>

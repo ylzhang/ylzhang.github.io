@@ -4,38 +4,62 @@
 </button>
 <a href=https://blog.zhangky.com/index.xml title=RSS aria-label="RSS Feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 019 9"/><path d="M4 4a16 16 0 0116 16"/><circle cx="5" cy="19" r="1"/></svg></a></div></div><ul id=menu><li><a href=https://blog.zhangky.com/ title=Posts><span class=active>Posts</span></a></li><li><a href=https://blog.zhangky.com/archives title=Archive><span>Archive</span></a></li><li><a href=https://blog.zhangky.com/search/ title="Search (Alt + /)" accesskey=/><span>Search</span></a></li><li><a href=https://blog.zhangky.com/tags/ title=Tags><span>Tags</span></a></li><li><a href=https://blog.zhangky.com/series/ title=Series><span>Series</span></a></li><li><a href=https://blog.zhangky.com/faq title=FAQ><span>FAQ</span></a></li></ul></nav><style>.nav.scrolled{background:var(--theme);box-shadow:0 2px 8px rgba(0,0,0,.1);transition:all .3s ease}.nav.scrolled #menu{display:none}.nav.scrolled .logo{margin:auto}</style><script>window.addEventListener("scroll",function(){const e=document.querySelector(".nav");window.scrollY>e.offsetHeight?e.classList.add("scrolled"):e.classList.remove("scrolled")})</script></header><main class=main><article class="first-entry home-info"><header class=entry-header><h1>👋 Hi, I&rsquo;m Y.Z</h1></header><div class=entry-content>Hi, this is Y.Z. I'm a developer, AI builder, and quant investor writing about where engineering meets economics. This blog documents my learning journey, paper readings, and building in public—you can tell how much I love technical deep-dives from the math formulas scattered everywhere 😉. For more details, check the <a href=/faq/>FAQ</a>.</div><footer class=entry-footer><div class=social-icons><a href=https://github.com/ylzhang/ylzhang.github.io target=_blank rel="noopener noreferrer me" title="View Source on Github"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37.0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44.0 0020 4.77 5.07 5.07.0 0019.91 1S18.73.65 16 2.48a13.38 13.38.0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07.0 005 4.77 5.44 5.44.0 003.5 8.55c0 5.42 3.3 6.61 6.44 7A3.37 3.37.0 009 18.13V22"/></svg>
 </a><a href=https://blog.zhangky.com/index.xml target=_blank rel="noopener noreferrer me" title="RSS Feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 019 9"/><path d="M4 4a16 16 0 0116 16"/><circle cx="5" cy="19" r="1"/></svg></a></div></footer></article><article class=post-entry><header class=entry-header><h2 class=entry-hint-parent>你的编程 Agent 让你成了管理者</h2></header><div class=entry-content><p>封面图：原文标题卡，右侧是“you”管理多个“agent”的组织架构图。
-编者按
-本文是 Addy Osmani（@addyosmani，X 个人简介为 “Claude Code @anthropicai”）于 2026 年 11 月 8 日 15:32（北京时间，Asia/Shanghai）在 X 上发布的长文，原标题为 Your coding agents made you a manager（你的编程 Agent 让你成了管理者）。
-文章的核心主张是：如果你整天都在和编程 Agent（智能体）打交道，你其实已经在做管理——挑选任务、写指令、委派、跟进、评估结果、决定什么可以发布；而从 Agent 身上获益最多的工程师，未必是最擅长提示词工程的人，而是学会了管理的人。作者说明，他所说的“管理”指的是“通过促成他人的工作，产出好的结果”，并不是劝读者去做管理者，也不是说 Agent 能替代管理者或同事。
-全文按影响大小排列为 12 个小节，每节先给出“最佳实践”和“反模式”：给 Agent 一种检查自己工作的方式；设定清晰的上下文；让每一次纠正都能累积；让它自己决定，只强制那些不能通融的事；在它动手之前先定计划；及早纠偏，快速重来；委派任务，绝不委派判断；设计一场不需要你盯着的运行；扩展验证，而不是扩展注意力；决定什么不该做；这个类比在哪里失效；你不需要那个头衔。文中以 Claude Code 的具体功能作为例子，包括 /goal、Stop hook、/code-review、/batch、/rewind、CLAUDE.md 等。
-文中出现的外部参照包括：Claude Code 最佳实践指南、Andy Grove 的《High Output Management》、Netflix 的“context, not control”，以及一项沃顿商学院关于“认知投降”的研究。其中只有 Claude Code 最佳实践指南和作者自己此前的两篇博客附有链接；沃顿研究、Grove 的书和 Netflix 的说法均未附出处。作者“大多数日子里会跑四五个后台 Agent”等说法，是他本人的经验描述。此处仅为介绍，未作独立核实。以下是全文翻译。
+如果你整天都在和编程 Agent 打交道，你其实已经在做管理：挑选任务、写指令、委派、跟进、评估结果、决定什么可以发布。作者想说明的是，从 Agent 身上获益最多的工程师，未必是最擅长提示词工程的人，而是学会了管理的人。这里的「管理」指的是通过促成他人的工作来产出好的结果，并不是劝读者去做管理者，也不是说 Agent 能替代管理者或同事。
+文章按影响大小列出 12 个做法，每节都配有最佳实践和反模式，并以 Claude Code 的具体功能为例，比如 /goal、Stop hook、/batch、/rewind 和 CLAUDE.md。
 管理 Agent 的技能，基本上就是管理团队的技能，而且你不必当上管理者才能学会这些技能。
-...</p></div><footer class=entry-footer>y9 .Z | <span title='2026-12-05 07:00:00 +0800 +0800'>December 5, 2026</span> | <span>43 min</span> | <span>Shanghai</span></footer><a class=entry-link aria-label="post link to 你的编程 Agent 让你成了管理者" href=https://blog.zhangky.com/posts/2026/12/2026-12-05-coding-agents-made-you-a-manager/></a></article><article class=post-entry><header class=entry-header><h2 class=entry-hint-parent>如何把 AI Agent 用到“危险地好”</h2></header><div class=entry-content><p>封面：原文封面图。
-副题：Claude、Grok Bot、Gemini 等
-编者按
-本文是创业点子播客 Startup Ideas Podcast 主持人、Late Checkout 首席执行官 Greg Isenberg（@gregisenberg）于 2026 年 12 月 4 日 01:48（北京时间，Asia/Shanghai）在 X 上发布的长文（X Article），原标题为 How to get dangerously good with AI agents (Claude, Grok Bot, Gemini etc)，页面标注阅读时长约 26 分钟。
-这是一份从零开始搭建 AI agent 工作方式的操作指南。作者的核心判断是：大多数人每天都在用 AI，却只发挥了它的一小部分能力；真正拉开差距的人用的是同样的模型，区别在于他们围绕模型搭建了一套配置——如何给它写任务说明、一份它能读取的记忆、为重复工作写下的说明，以及检验它是否有效的方法。全文分为开篇的工具选择和七个部分，另附一段可直接粘贴、让 agent 协助完成搭建的提示词：
-先选 agent 住在哪里： 在本地文件夹中运行的工具（Claude Code、Codex，以及 Hermes Agent、OpenClaw 等开源选项），或在云端运行的工具（作者称 Grok Bot 是他个人的最爱），并说明两者之间如何对应； 1. 像对待新员工一样给它写任务说明： 一个五栏模板（目标、背景、完成的样子、避免、检查你的工作），最后要求 agent 在开始前最多问五个问题； 2. 给它一份记忆： 一个由 AGENTS.md、me.md、voice.md、facts.md、decisions.md 等纯文本文件组成的 brain/ 文件夹，以及让它持续更新、每周清理、用交接文件避免“上下文腐烂”的做法； 3. 写你自己的技能： 把和 agent 一起做过一次并纠正到满意的工作，整理成一页的 SKILL.md； 4. 用评估（eval）来测试它： 作者称这是“最重要的部分”。先回看最近三十次运行，收集约二十个真实案例，用通过/失败问题打分，再把“改一处、跑评估、分数上升才保留”的循环交给 agent，最多重复 20 次； 5. 打磨你的品味和你的主动性： 用 taste.md 记录好坏标准，记录工作中的烦心事，并事先规定 agent 哪些事可以自己决定； 6. 同时运行不止一个 agent： 管理者 agent 分派任务，另一个模型负责审查，你只读一份汇总； 7. 连接你的工具，并把它放到日程上： 从邮件和日历的只读访问开始，设置晨间简报和夜间复盘两个例行任务（routine）。 作者在结尾写道：如果只做一件事，就今天建好记忆文件夹。原文开头称这是“事实上的”AI agent 使用指南，读完“大概就能比 99.9% 的人更好地使用 AI”，并称这是创业、求职或加薪时“眼下大概最重要的技能”；后文还提到“顶级套餐每个每月两三百美元”。这些都是作者本人的说法，原文没有附出处或数据依据，这里只作介绍，未作独立核实。以下是全文翻译。
-...</p></div><footer class=entry-footer>y9 .Z | <span title='2026-12-04 09:30:00 +0800 +0800'>December 4, 2026</span> | <span>66 min</span> | <span>Shanghai</span></footer><a class=entry-link aria-label="post link to 如何把 AI Agent 用到“危险地好”" href=https://blog.zhangky.com/posts/2026/12/2026-12-04-dangerously-good-ai-agents/></a></article><article class=post-entry><header class=entry-header><h2 class=entry-hint-parent>你的野心，才是 Agent 的瓶颈</h2></header><div class=entry-content><p>封面：原文标题卡。右侧是 2x、5x、10x、100x——每一个零，都是一个新瓶颈。
-今天的模型，也许已经能做成你目标的 10 倍、甚至 100 倍版本。挡住你的，常常不是模型做不到，而是你和模型都觉得「这不可能」。
-一旦跨过这层低估，真正卡住你的就变成三件事：验证它做对了没有，决定值不值得上线，不够好就杀掉。
-作者： Addy Osmani（@addyosmani）
-原文发布时间： 2026年12月2日 15:19（北京时间，UTC+8）
-原文链接： https://x.com/addyosmani/status/2128026328871952420
-编者按：本文改写自 Anthropic 的 Addy Osmani 所写 X 长文《Your Ambition is your Agent’s Bottleneck.》。不是逐句翻译，而是把原文里的判断、框架和可执行做法收紧重写，方便产品和工程团队直接拿去用。文中数据、案例和主张均来自原文。
+如果你整天都在和编程 Agent 打交道，你就是在做管理。你在反复做这些事：挑选任务、撰写指令、委派、跟进、评估结果，以及决定什么可以发布。从 Agent 身上获益最多的工程师，不一定是最擅长提示词工程的人。他们是那些学会了如何管理的人——无论是有意为之，还是不知不觉。
+这可能是个不受欢迎的想法。我敬佩的许多工程师选择了个人贡献者（IC）的职业路径，因为他们想贴近一线工作。他们见过朋友当上管理者，然后消失在自己的日程表里。但我并不是要你成为那样的管理者。我在一个特定意义上使用“管理”这个词：通过促成他人的工作，产出好的结果。我也当然不是说，Agent 可以替代管理者或同事。
+你对糟糕管理者的每一句抱怨，都是一份关于如何与 Agent 协作的缺陷报告。想想交接。如果你经历过一次糟糕的交接，你可能拿到的是一个感觉含糊的要求，缺少上下文，或者期望一再变动。对 IC 来说，好消息是：既然你多年来一直站在交接的接收端，你可能知道一次好的交接是什么样。
+我以前写过，你的编程 Agent 需要一位管理者。我也写过委派中那个不易察觉的风险：认知投降（cognitive surrender）。本文把优秀工程管理者的做法，与我们在使用和打造 Claude Code 过程中学到的东西放在一起比较。各节大致按影响大小排列，因此杠杆最高的习惯放在最前面。
+给它一种检查自己工作的方式 最佳实践： 给 Agent 提供一种验证自身工作的机制，比如测试套件、构建或截图，并让它把结果作为证明展示给你。
+反模式： 把“看起来完成了”当作确认。这会迫使你亲自做全部验证，从而变成 Agent 的测试套件。
+问一位有经验的管理者：不用把所有东西都读一遍，他怎么能确信团队在产出好的工作？他会谈到护栏。CI、代码评审、仪表盘、值班，等等。不建立护栏的新手管理者，最后会亲自验证一切，一个季度之内自己就成了瓶颈。对 Agent 也是如此。正如 Claude Code 最佳实践指南 所解释的，Agent 会在工作看起来完成时停下来。如果没有验证，“看起来完成了”就是 Agent 拥有的唯一验证。提供一种验证工作的机制，能让 Agent 自己完成工作、运行验证、看到失败，并自行纠正。对于 UI 改动，这可能意味着真的在浏览器里打开页面，并反复迭代，直到它能用、而且看起来不错。
+验证机制几乎可以是任何东西，只要它能给出明确的通过/失败结果。比如测试、构建退出码、linter、diff 脚本和截图。该指南指出，运行这些验证的命令，是你能写进 CLAUDE.md 的最有用的一行——CLAUDE.md 是 Agent 每次会话开始时读取的指令文件。一旦有了验证机制，下面是一些把它纳入工作流的方式：
+...</p></div><footer class=entry-footer>y9 .Z | <span title='2026-12-05 07:00:00 +0800 +0800'>December 5, 2026</span> | <span>39 min</span> | <span>Shanghai</span></footer><a class=entry-link aria-label="post link to 你的编程 Agent 让你成了管理者" href=https://blog.zhangky.com/posts/2026/12/2026-12-05-coding-agents-made-you-a-manager/></a></article><article class=post-entry><header class=entry-header><h2 class=entry-hint-parent>如何把 AI Agent 用到“危险地好”</h2></header><div class=entry-content><p>封面：原文封面图。
+大多数人每天都在用 AI，却只发挥了它的一小部分能力。作者想说明的是：真正拉开差距的人用的是同样的模型，区别在于他们围绕模型搭建了一套配置——如何写任务说明、一份它能读取的记忆、为重复工作写下的技能，以及检验它是否有效的方法。
+全文是一份从零开始的操作指南，重点分为七步：像对待新员工一样写任务说明；用纯文本文件给它一份记忆；把做对过一次的流程写成技能；用评估（eval）来测试并迭代；打磨品味和主动性；同时运行不止一个 agent；再把工具连上并放到日程里。
+这是一份使用 AI agent、并从中获得更多价值的“事实上的”指南。如果你正在创办一家公司、想被录用，或者想加薪，这大概是眼下最重要的、值得学会的技能。
+如果你能坚持读到这篇文章的最后，你使用 AI 的水平大概会超过 99.9% 的人。
+大多数人每天都在用 AI，却仍然只得到它能力的一小部分。他们打开一个聊天窗口，输入一个问题，得到一个还不错的回答，然后继续往下走。
+**真正获得优势的人，用的是同样的模型，但他们拥有的，是围绕模型的一套配置：**一种向它交代任务的方式、一份它能读取的记忆、为他们重复做的工作写下的说明，以及一种检验这一切是否有效的方法。
+让我觉得奇怪的是，这些东西很少被讲清楚。你会听到有人说，你应该建一个记忆系统、写自己的技能、跑评估，然后没有人告诉你怎么做！！
+所以，我写了这份如果我从零开始会希望拥有的指南。它有七个部分，每一部分都附有可以复制的提示词和文件。
+图 1：原文配图。“优势在于围绕模型的那套配置。”中间是“模型——别人用的也是同一个”，下方五个方框依次为：任务说明（你想要什么）、记忆（你知道什么）、技能（你怎么做事）、评估（你怎么检查）、品味（什么才算好）。
+每个人都从中间那个相同的模型开始。它下面的五个方框，是这份指南的前五个部分；最后两个部分讲的是如何让这套配置更多地运转起来。
+首先，选好你的 agent 住在哪里 agent 工具有 2 类（这份指南对两类都适用）。
+第一类在你自己的电脑上运行，位于一个文件夹里。Claude Code 和 Codex 就是这样工作的，你自己托管的开源选项也是，比如 Hermes Agent 和 OpenClaw。你能看到每一个文件，可以把全部内容放进 git，也可以让不同的模型指向同一个文件夹。这份指南里的大多数例子，是为这一类写的。
+第二类在云端运行，你的笔记本电脑合上之后它仍然开着。Grok Bot 是眼下大多数人在讨论的那一个（也是我个人的最爱！！）。你给每个 bot 一个角色，它会保留自己的记忆；这些 bot 在一台云端电脑上工作；你还可以把其中几个放进一个群聊，让它们互相交接工作。
+如果你走 Grok Bot 这条路，这份指南的各个部分可以很顺畅地对应过去。我放在 AGENTS.md 里的规则，放到 bot 的描述里。记忆文件夹变成 bot 的记忆，而且值得知道的是：每个 bot 保留自己的记忆，而技能在你所有的 bot 之间共享。这意味着，关于你和业务的事实，必须交给每一个需要它们的 bot，或者放在一个它们都能读取的共享文件里。日程安排在这里叫作 routine（例行任务）。而第六部分的并行配置，会变成一个群聊：一个 bot 负责分派工作，另一个 bot 唯一的工作是检查。
+...</p></div><footer class=entry-footer>y9 .Z | <span title='2026-12-04 09:30:00 +0800 +0800'>December 4, 2026</span> | <span>60 min</span> | <span>Shanghai</span></footer><a class=entry-link aria-label="post link to 如何把 AI Agent 用到“危险地好”" href=https://blog.zhangky.com/posts/2026/12/2026-12-04-dangerously-good-ai-agents/></a></article><article class=post-entry><header class=entry-header><h2 class=entry-hint-parent>你的野心，才是 Agent 的瓶颈</h2></header><div class=entry-content><p>封面：原文标题卡。右侧是 2x、5x、10x、100x——每一个零，都是一个新瓶颈。
+今天的模型，也许已经能做成你目标的 10 倍、甚至 100 倍版本。作者想说明的是：挡住你的常常不是模型做不到，而是你和模型都觉得「这不可能」。
+一旦跨过这层低估，真正卡住你的就变成三件事：验证它做对了没有，决定值不值得上线，不够好就杀掉。文章把野心不够写成 Agent 的瓶颈，并给出可执行的改法：先问计划为什么不能更快，把任务开到能看清能力边界的尺度，再盯住回滚率、决策时间和该杀未杀的实验。
 先看这几条 90 天压到 30 天，听起来像有野心，多半只是旧计划打了 3 折。先问：为什么不能三天做完？ 你给 Agent（智能体）的任务，就是你能发现其能力的天花板。只让它做小事，半年后你就会觉得它「只适合做小事」。 10 倍生产已经不难。真正要追的是 10 倍经过验证的生产。 估时除以 30，不要承诺那个日期，只问「怎样才能在那天完成」。答案会掉进三堆：真实约束、继承约束、验证缺口。 多数人实际停在 2x，却以为自己已经在 10x。于是从不建设验证，最后得出「AI 只会产 slop（粗制滥造的产出）」。 可以跳级，但不能跳过检查。回滚率（revert rate）一往上爬，就先补检查，再加下一个零。 你选择不建造的东西，才是产品。 换了电动机，车间还是旧的 大约 1900 年，美国工厂开始把蒸汽机换成电动机，却保留旧的传动轴、皮带和多层车间。生产率几乎没变。直到 1920 年代，工厂才按「一机一电机」、单层、按工作流来重建。经济史学家 Paul David 后来用这个例子解释，为什么计算机当时也没有进入生产率统计。
 约 1900 年：蒸汽机拆了，电动机装上，旧的传动轴、皮带和楼层布局还在。
-...</p></div><footer class=entry-footer>y9 .Z | <span title='2026-12-03 09:00:00 +0800 +0800'>December 3, 2026</span> | <span>36 min</span> | <span>Shanghai</span></footer><a class=entry-link aria-label="post link to 你的野心，才是 Agent 的瓶颈" href=https://blog.zhangky.com/posts/2026/12/2026-12-03-ambition-agent-bottleneck/></a></article><article class=post-entry><header class=entry-header><h2 class=entry-hint-parent>软件吞噬了世界，如今它正在饿死</h2></header><div class=entry-content><p>副题：软件万岁。软件亿万富翁，安息吧。
-编者按
-本文是 Tiny 联合创始人、书籍《Never Enough》作者 Andrew Wilkinson（@awilkinson）于 2026 年 12 月 1 日 00:07（北京时间，Asia/Shanghai）在 X 上发布的长文，原标题为 Software Ate the World. Now It’s Starving to Death. 推文导语为 “Long Live Software. RIP Software Billionaires.”。
-作者以自己过去二十年创办、收购并持有软件公司的经历为背景，讨论生成式 AI 对软件行业利润率、护城河和定价模式的影响。他的核心判断是：软件本身不会消失，但做软件的利润、壁垒和财富正在消失。文中列出的主要数据和案例包括：
-Stack Overflow 每月提问量较峰值下降约 99%，从每月超过 20 万条降至约 1,400 条； Chegg 裁员三分之二，约 140 亿美元市值回落约 99%，股价在约 1 美元交易；Jasper 曾以 15 亿美元估值融资；Accel 支持的 Rocket 在追逐 5 亿美元估值时宣布关停； 文称 Anthropic 推出 Claude Cowork 及面向销售、财务、法律和数据的 11 个开源插件后，有记者在不到 10 分钟内做出可用的 Monday.com 看板克隆，随后 48 小时内 SaaS 市值蒸发 2,850 亿美元；Claude Code 则“几乎一夜之间”拿下企业 AI 编程支出的一半以上； 工程师 Brandon Thomas 用 Claude 约 10 天做出 Adobe 七款旗舰应用的开源 Rust 克隆（项目 ArtCraft），PhotoCraft 迅速获得数万 GitHub star；文中转述批评称其约为 Photoshop 的 60%，并据此写道，这相当于用 10 天复现了 Adobe 约 2,000 亿美元帝国的六成； 文称 Fable 5.2 用约 50 小时从零重建了带公式和数据透视表的 Excel（经由 @MatthewBerman），并按“该改进速度简单保持下去”外推：2027 年 7 小时、2028 年 57 分钟、2029 年 8 分钟、2030 年 1 分钟、2031 年 8 秒； 在商业模式部分，作者以 B2B 软件长期按席位每月约 100 美元收费为对照，推演“一名管理者监督 5 个 AI agent、完成 30 人团队的工作，从而取消 29 个席位”，并写道：当人类退出循环，90% 的“界面”将不再需要存在；同时回顾 Google 对“纽约酒店”类搜索从 2010 年导向 TripAdvisor，到 2020 年在结果页顶部展示自有预订组件的变化。 文中数据、案例与判断均出自原文，原文几乎未附原始出处链接，此处仅为介绍，未作独立核实。以下是全文翻译。
-...</p></div><footer class=entry-footer>y9 .Z | <span title='2026-12-02 08:30:00 +0800 +0800'>December 2, 2026</span> | <span>34 min</span> | <span>Shanghai</span></footer><a class=entry-link aria-label="post link to 软件吞噬了世界，如今它正在饿死" href=https://blog.zhangky.com/posts/2026/12/2026-12-02-software-ate-the-world/></a></article><article class=post-entry><header class=entry-header><h2 class=entry-hint-parent>当 Agent 把活干完，你还怎么独立思考？</h2></header><div class=entry-content><p>封面图：原文标题卡，右侧是「卸载 — 让渡 — 投降」光谱。
-批判性思维不会自动发生。模型越强，明显错误越少，输出也越像样——于是你越来越懒得再看第二眼。Anthropic 的 Addy Osmani 写道：你必须把批判性思维嵌进日常，因为默认情况下，没有谁会替你做这件事。
-作者： Addy Osmani（@addyosmani）
-原文发布时间： 2026年11月3日 15:01（北京时间，UTC+8）
-原文链接： https://x.com/addyosmani/status/2117512471930167377
-本文为 X 长文《Critical thinking when agents do the work》的全文翻译，非摘要。
+把新发动机装进旧厂房，得到的还是旧结果。
+团队对 Agent 常做同一件事：「我们能快 3 倍，90 天变成 30 天。」计划不变，还是那三个功能，只是更快。交给它的，仍是原先会给实习生的那点小事，并用这件事判断它行不行。
+Alphabet 登月工厂 X 的负责人 Astro Teller 说了多年：10 倍改进往往比 10% 更容易。10% 还在旧框架里，10 倍需要新框架。这句话从前只讲给少数登月团队听，现在对任何做产品的团队都成立。
+...</p></div><footer class=entry-footer>y9 .Z | <span title='2026-12-03 09:00:00 +0800 +0800'>December 3, 2026</span> | <span>35 min</span> | <span>Shanghai</span></footer><a class=entry-link aria-label="post link to 你的野心，才是 Agent 的瓶颈" href=https://blog.zhangky.com/posts/2026/12/2026-12-03-ambition-agent-bottleneck/></a></article><article class=post-entry><header class=entry-header><h2 class=entry-hint-parent>软件吞噬了世界，如今它正在饿死</h2></header><div class=entry-content><p>作者的核心判断是：软件本身不会消失，但做软件的利润、壁垒和财富正在消失。他以自己过去二十年创办、收购并持有软件公司的经历为背景，讨论生成式 AI 如何削弱软件行业的利润率、护城河和按席位定价。
+文中用来支撑这一判断的重点包括：Stack Overflow 每月提问量较峰值下降约 99%；Chegg 市值回落约 99%；有记者在不到 10 分钟内做出可用的 Monday.com 看板克隆后，文称 48 小时内 SaaS 市值蒸发 2,850 亿美元；工程师用约 10 天做出 Adobe 多款旗舰应用的开源克隆；以及用约 50 小时重建带公式和数据透视表的 Excel，并按该改进速度外推到未来几年。作者认为，当人类退出循环，大部分「界面」将不再需要存在，收益更可能集中在拥有廉价算力和分发入口的平台。文中数据、案例与判断均出自原文，原文几乎未附原始出处。
+即使只是把这些字打出来，我都有点心虚。因为过去二十年，我一直在创办、收购并持有互联网和软件公司。
+我热爱软件。我这辈子的事业，就是收购我所说的互联网上的“干洗店和洗车行”——那些赚钱、不起眼、拥有黏性经常性收入的软件公司——然后放手让它们自己复利增长。
+整整二十年，SaaS 都是地球上最好的商业模式。高利润、客户被锁定、现金流可预期。整座私募股权帝国——Vista、Thoma Bravo、Constellation Software——把软件订阅当成无敌的、可对冲通胀的收费站，由此积累了数百亿美元的财富。
+而现在？我认为，作为一个品类，软件基本上已经结束了。
+我们就像一群肖像画家，而相机刚刚问世。
+十五年前，Marc Andreessen 有一句著名的话：软件正在吞噬世界。
+很快，OpenAI、Anthropic 和 Google 就会把软件吞噬掉。
+投资人 Brad Gerstner 最近分享了一个眼下做投资的简单心智模型：“你要持有那些会随着模型变聪明而变得更好的生意。”
+听到这句话时，我愣住了。
+先停下来想一想。当 AI 模型能做的事情越来越多，到底哪些软件生意真的会因此变得更好？
+我环顾软件行业里大约 95% 的公司，能想到的并不多。
+每次我在饭局上提起这件事，创始人朋友们马上就会列举各种不会消失的东西——老客户永远不取消的僵尸订阅、财富 500 强里的臃肿软件、极端合规的缝隙市场，或者没人敢碰的、已有 40 年历史的大型机代码。
+然后他们总会用同一句话收尾：“放轻松。当年也有人说流媒体会杀死黑胶，可唱片店到现在还在啊！”
+没错。区别在于：1995 年，那家连锁唱片店的老板还坐着私人飞机到处飞。今天，他开的是一辆破旧的福特 Taurus（Ford Taurus）。
+软件并不会消失——事实上，软件只会比以往任何时候都更多。
+正在死去的，是利润率、护城河，以及靠做软件发家的那些人的财富。
+功能，而不是产品 你甚至不必费力眺望未来，就能看到这一切正在发生。只需看看过去两年留下的残骸：OpenAI 和 Anthropic 随手推出的一些小产品更新，就把市值数十亿美元的公司、炙手可热的风投赛道，以及上市 SaaS 宠儿，变成了一个个复选框。
+...</p></div><footer class=entry-footer>y9 .Z | <span title='2026-12-02 08:30:00 +0800 +0800'>December 2, 2026</span> | <span>28 min</span> | <span>Shanghai</span></footer><a class=entry-link aria-label="post link to 软件吞噬了世界，如今它正在饿死" href=https://blog.zhangky.com/posts/2026/12/2026-12-02-software-ate-the-world/></a></article><article class=post-entry><header class=entry-header><h2 class=entry-hint-parent>当 Agent 把活干完，你还怎么独立思考？</h2></header><div class=entry-content><p>封面图：原文标题卡，右侧是「卸载 — 让渡 — 投降」光谱。
+批判性思维不会自动发生。模型越强，明显错误越少，输出也越像样，人就越来越懒得再看第二眼。作者想说明的是：在大量工作已经交给 Agent 的情况下，你必须把批判性思维嵌进日常，因为默认没有谁会替你做这件事。
+文章把这个问题写成一条光谱：最上端是认知卸载——把任务委托出去，但结果的所有权还在你手里；中间是让渡——工具的输出变成了你的新输入，不再被当成待检验的假说；最底端是认知投降——AI 的输出悄悄变成了你自己的想法。作者的重点不是少用 Agent，而是在「什么都能丢给 Agent」的世界里，用可执行的习惯把独立思考保住。
 从前，批判性思维被教成这样：带着谦逊的好奇，再配上适度的怀疑，去面对新信息——先听不同的看法，再形成自己的判断。
 这一点到今天依然成立。可越来越常见的是：我日常里已经没什么东西会逼我去批判性思考了，因为大量工作都经由 Agent（智能体）完成。
 写给那些已经彻底拥抱 agentic 工作流（并行跑多个会话，并期待模型会越来越好）的工程师和产品人，我先说清楚：我非常喜欢这些工具。写这篇文章，不是为了劝你们少用 Agent。
@@ -52,6 +76,9 @@ Stack Overflow 每月提问量较峰值下降约 99%，从每月超过 20 万条
 「认知投降」这一术语，由沃顿商学院的 Steven Shaw 和 Gideon Nave 提出。它恰好对上了我所看到的现象：随着信任（或者懒）增加，人们会沿着光谱往下滑。
 这种转变很少被当场察觉，因为每一步都是渐进的，而且看起来都合情合理。上一个答案你认真读过了，于是下一个就略读一下；再下一个，你只扫一眼骨架。然后有人问起某一行，你解释不出来——即便有 Agent 帮忙，也解释不出来。
 这就是认知投降。认知债务（cognitive debt）就是这样一点点积累起来的。它通常要等到你试图调用系统的心智模型、却发现这个模型并不存在时，才会被发现。
+Margaret-Anne Storey 写过，这在团队里会表现为对「共享系统理论」的理解逐渐被侵蚀。我也写过它在代码上的对应物——理解债务（comprehension debt），这个词由 Jeremy Twei 提出。
+在当时，它完全看不见：代码库看起来干干净净，测试也都过了。直到你要对系统做一次改动，才发现已经没有人真正理解它了。同样的事，也会发生在你只看了一份战略文档或规格说明的目录，就签字放行的时候。
+先说清楚：我不是在提倡做不到的事。要在脑子里维持一份大型现代代码库的完整心智模型，本来就不可能。Claude Code 团队曾公开说过，他们是按需重建理解的：需要理解某一部分时，就请 Claude 解释那一块，而不是把完整模型一直装在脑子里。
 ...</p></div><footer class=entry-footer>y9 .Z | <span title='2026-12-01 08:00:00 +0800 +0800'>December 1, 2026</span> | <span>31 min</span> | <span>Shanghai</span></footer><a class=entry-link aria-label="post link to 当 Agent 把活干完，你还怎么独立思考？" href=https://blog.zhangky.com/posts/2026/12/2026-12-01-agent-critical-thinking/></a></article><footer class=page-footer><nav class=pagination><a class=next href=https://blog.zhangky.com/page/2/>Next&nbsp;2/31&nbsp;»</a></nav></footer></main><footer class=footer><span>&copy; 2026 <a href=https://blog.zhangky.com/>Z's Blog</a></span> ·
 <span>Powered by
 <a href=https://gohugo.io/ rel="noopener noreferrer" target=_blank>Hugo</a> &

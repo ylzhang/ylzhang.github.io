@@ -20,13 +20,20 @@
       <guid>https://blog.zhangky.com/posts/2026/12/2026-12-05-coding-agents-made-you-a-manager/</guid>
       <description>&lt;p&gt;&lt;img alt=&#34;封面：Your coding agents made you a manager&#34; loading=&#34;lazy&#34; src=&#34;https://blog.zhangky.com/images/posts/2026/12/coding-agents-made-you-a-manager-cover.png&#34;&gt;&lt;/p&gt;
 &lt;p&gt;&lt;em&gt;封面图：原文标题卡，右侧是“you”管理多个“agent”的组织架构图。&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;编者按&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;本文是 Addy Osmani（@addyosmani，X 个人简介为 “Claude Code @anthropicai”）于 2026 年 11 月 8 日 15:32（北京时间，Asia/Shanghai）在 X 上发布的长文，原标题为 &lt;em&gt;Your coding agents made you a manager&lt;/em&gt;（你的编程 Agent 让你成了管理者）。&lt;/p&gt;
-&lt;p&gt;文章的核心主张是：如果你整天都在和编程 Agent（智能体）打交道，你其实已经在做管理——挑选任务、写指令、委派、跟进、评估结果、决定什么可以发布；而从 Agent 身上获益最多的工程师，未必是最擅长提示词工程的人，而是学会了管理的人。作者说明，他所说的“管理”指的是“通过促成他人的工作，产出好的结果”，并不是劝读者去做管理者，也不是说 Agent 能替代管理者或同事。&lt;/p&gt;
-&lt;p&gt;全文按影响大小排列为 12 个小节，每节先给出“最佳实践”和“反模式”：给 Agent 一种检查自己工作的方式；设定清晰的上下文；让每一次纠正都能累积；让它自己决定，只强制那些不能通融的事；在它动手之前先定计划；及早纠偏，快速重来；委派任务，绝不委派判断；设计一场不需要你盯着的运行；扩展验证，而不是扩展注意力；决定什么不该做；这个类比在哪里失效；你不需要那个头衔。文中以 Claude Code 的具体功能作为例子，包括 /goal、Stop hook、/code-review、/batch、/rewind、CLAUDE.md 等。&lt;/p&gt;
-&lt;p&gt;文中出现的外部参照包括：Claude Code 最佳实践指南、Andy Grove 的《High Output Management》、Netflix 的“context, not control”，以及一项沃顿商学院关于“认知投降”的研究。其中只有 Claude Code 最佳实践指南和作者自己此前的两篇博客附有链接；沃顿研究、Grove 的书和 Netflix 的说法均未附出处。作者“大多数日子里会跑四五个后台 Agent”等说法，是他本人的经验描述。此处仅为介绍，未作独立核实。以下是全文翻译。&lt;/p&gt;
+&lt;p&gt;如果你整天都在和编程 Agent 打交道，你其实已经在做管理：挑选任务、写指令、委派、跟进、评估结果、决定什么可以发布。作者想说明的是，从 Agent 身上获益最多的工程师，未必是最擅长提示词工程的人，而是学会了管理的人。这里的「管理」指的是通过促成他人的工作来产出好的结果，并不是劝读者去做管理者，也不是说 Agent 能替代管理者或同事。&lt;/p&gt;
+&lt;p&gt;文章按影响大小列出 12 个做法，每节都配有最佳实践和反模式，并以 Claude Code 的具体功能为例，比如 /goal、Stop hook、/batch、/rewind 和 CLAUDE.md。&lt;/p&gt;
 &lt;hr&gt;
-&lt;p&gt;&lt;em&gt;管理 Agent 的技能，基本上就是管理团队的技能，而且你不必当上管理者才能学会这些技能。&lt;/em&gt;&lt;/p&gt;</description>
+&lt;p&gt;&lt;em&gt;管理 Agent 的技能，基本上就是管理团队的技能，而且你不必当上管理者才能学会这些技能。&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;如果你整天都在和编程 Agent 打交道，你就是在做管理。你在反复做这些事：挑选任务、撰写指令、委派、跟进、评估结果，以及决定什么可以发布。从 Agent 身上获益最多的工程师，不一定是最擅长提示词工程的人。他们是那些学会了如何管理的人——无论是有意为之，还是不知不觉。&lt;/p&gt;
+&lt;p&gt;这可能是个不受欢迎的想法。我敬佩的许多工程师选择了个人贡献者（IC）的职业路径，因为他们想贴近一线工作。他们见过朋友当上管理者，然后消失在自己的日程表里。但我并不是要你成为那样的管理者。我在一个特定意义上使用“管理”这个词：通过促成他人的工作，产出好的结果。我也当然不是说，Agent 可以替代管理者或同事。&lt;/p&gt;
+&lt;p&gt;你对糟糕管理者的每一句抱怨，都是一份关于如何与 Agent 协作的缺陷报告。想想交接。如果你经历过一次糟糕的交接，你可能拿到的是一个感觉含糊的要求，缺少上下文，或者期望一再变动。对 IC 来说，好消息是：既然你多年来一直站在交接的接收端，你可能知道一次好的交接是什么样。&lt;/p&gt;
+&lt;p&gt;我以前写过，&lt;a href=&#34;https://addyosmani.com/blog/coding-agents-manager/&#34;&gt;你的编程 Agent 需要一位管理者&lt;/a&gt;。我也写过委派中那个不易察觉的风险：&lt;a href=&#34;https://addyosmani.com/blog/cognitive-surrender/&#34;&gt;认知投降&lt;/a&gt;（cognitive surrender）。本文把优秀工程管理者的做法，与我们在使用和打造 Claude Code 过程中学到的东西放在一起比较。各节大致按影响大小排列，因此杠杆最高的习惯放在最前面。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;给它一种检查自己工作的方式&#34;&gt;给它一种检查自己工作的方式&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;最佳实践：&lt;/strong&gt; 给 Agent 提供一种验证自身工作的机制，比如测试套件、构建或截图，并让它把结果作为证明展示给你。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;反模式：&lt;/strong&gt; 把“看起来完成了”当作确认。这会迫使你亲自做全部验证，从而变成 Agent 的测试套件。&lt;/p&gt;
+&lt;p&gt;问一位有经验的管理者：不用把所有东西都读一遍，他怎么能确信团队在产出好的工作？他会谈到护栏。CI、代码评审、仪表盘、值班，等等。不建立护栏的新手管理者，最后会亲自验证一切，一个季度之内自己就成了瓶颈。对 Agent 也是如此。正如 &lt;a href=&#34;https://code.claude.com/docs/en/best-practices&#34;&gt;Claude Code 最佳实践指南&lt;/a&gt; 所解释的，Agent 会在工作看起来完成时停下来。如果没有验证，“看起来完成了”就是 Agent 拥有的唯一验证。提供一种验证工作的机制，能让 Agent 自己完成工作、运行验证、看到失败，并自行纠正。对于 UI 改动，这可能意味着真的在浏览器里打开页面，并反复迭代，直到它能用、而且看起来不错。&lt;/p&gt;
+&lt;p&gt;验证机制几乎可以是任何东西，只要它能给出明确的通过/失败结果。比如测试、构建退出码、linter、diff 脚本和截图。该指南指出，运行这些验证的命令，是你能写进 CLAUDE.md 的最有用的一行——CLAUDE.md 是 Agent 每次会话开始时读取的指令文件。一旦有了验证机制，下面是一些把它纳入工作流的方式：&lt;/p&gt;</description>
     </item>
     <item>
       <title>你的野心，才是 Agent 的瓶颈</title>
@@ -35,14 +42,8 @@
       <guid>https://blog.zhangky.com/posts/2026/12/2026-12-03-ambition-agent-bottleneck/</guid>
       <description>&lt;p&gt;&lt;img alt=&#34;封面：Your Ambition is your Agent&amp;rsquo;s Bottleneck&#34; loading=&#34;lazy&#34; src=&#34;https://blog.zhangky.com/images/posts/2026/12/ambition-agent-bottleneck-cover.png&#34;&gt;&lt;/p&gt;
 &lt;p&gt;&lt;em&gt;封面：原文标题卡。右侧是 2x、5x、10x、100x——每一个零，都是一个新瓶颈。&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;今天的模型，也许已经能做成你目标的 10 倍、甚至 100 倍版本。挡住你的，常常不是模型做不到，而是你和模型都觉得「这不可能」。&lt;/p&gt;
-&lt;p&gt;一旦跨过这层低估，真正卡住你的就变成三件事：&lt;strong&gt;验证它做对了没有，决定值不值得上线，不够好就杀掉。&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;作者：&lt;/strong&gt; Addy Osmani（&lt;a href=&#34;https://x.com/addyosmani&#34;&gt;@addyosmani&lt;/a&gt;）&lt;br&gt;
-&lt;strong&gt;原文发布时间：&lt;/strong&gt; 2026年12月2日 15:19（北京时间，UTC+8）&lt;br&gt;
-&lt;strong&gt;原文链接：&lt;/strong&gt; &lt;a href=&#34;https://x.com/addyosmani/status/2128026328871952420&#34;&gt;https://x.com/addyosmani/status/2128026328871952420&lt;/a&gt;&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;编者按：本文改写自 Anthropic 的 Addy Osmani 所写 X 长文《Your Ambition is your Agent&amp;rsquo;s Bottleneck.》。不是逐句翻译，而是把原文里的判断、框架和可执行做法收紧重写，方便产品和工程团队直接拿去用。文中数据、案例和主张均来自原文。&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;p&gt;今天的模型，也许已经能做成你目标的 10 倍、甚至 100 倍版本。作者想说明的是：挡住你的常常不是模型做不到，而是你和模型都觉得「这不可能」。&lt;/p&gt;
+&lt;p&gt;一旦跨过这层低估，真正卡住你的就变成三件事：验证它做对了没有，决定值不值得上线，不够好就杀掉。文章把野心不够写成 Agent 的瓶颈，并给出可执行的改法：先问计划为什么不能更快，把任务开到能看清能力边界的尺度，再盯住回滚率、决策时间和该杀未杀的实验。&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;先看这几条&#34;&gt;先看这几条&lt;/h2&gt;
 &lt;ul&gt;
@@ -58,7 +59,10 @@
 &lt;h2 id=&#34;换了电动机车间还是旧的&#34;&gt;换了电动机，车间还是旧的&lt;/h2&gt;
 &lt;p&gt;大约 1900 年，美国工厂开始把蒸汽机换成电动机，却保留旧的传动轴、皮带和多层车间。生产率几乎没变。直到 1920 年代，工厂才按「一机一电机」、单层、按工作流来重建。经济史学家 Paul David 后来用这个例子解释，为什么计算机当时也没有进入生产率统计。&lt;/p&gt;
 &lt;p&gt;&lt;img alt=&#34;约 1900 年：蒸汽机拆了，电机装上，传动轴和皮带还在&#34; loading=&#34;lazy&#34; src=&#34;https://blog.zhangky.com/images/posts/2026/12/ambition-agent-bottleneck-factory.jpg&#34;&gt;&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;约 1900 年：蒸汽机拆了，电动机装上，旧的传动轴、皮带和楼层布局还在。&lt;/em&gt;&lt;/p&gt;</description>
+&lt;p&gt;&lt;em&gt;约 1900 年：蒸汽机拆了，电动机装上，旧的传动轴、皮带和楼层布局还在。&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;把新发动机装进旧厂房，得到的还是旧结果。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;团队对 Agent 常做同一件事：「我们能快 3 倍，90 天变成 30 天。」计划不变，还是那三个功能，只是更快。交给它的，仍是原先会给实习生的那点小事，并用这件事判断它行不行。&lt;/p&gt;
+&lt;p&gt;Alphabet 登月工厂 X 的负责人 Astro Teller 说了多年：10 倍改进往往比 10% 更容易。10% 还在旧框架里，10 倍需要新框架。这句话从前只讲给少数登月团队听，现在对任何做产品的团队都成立。&lt;/p&gt;</description>
     </item>
     <item>
       <title>《原则》之后：AI 时代 FDE 被吹爆，不见得是什么好事</title>
