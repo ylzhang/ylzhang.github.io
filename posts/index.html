@@ -59,26 +59,13 @@ Alphabet 登月工厂 X 的负责人 Astro Teller 说了多年：10 倍改进往
 ...</p></div><footer class=entry-footer>y9 .Z | <span title='2026-12-02 08:30:00 +0800 +0800'>December 2, 2026</span> | <span>28 min</span> | <span>Shanghai</span></footer><a class=entry-link aria-label="post link to 软件吞噬了世界，如今它正在饿死" href=https://blog.zhangky.com/posts/2026/12/2026-12-02-software-ate-the-world/></a></article><article class=post-entry><header class=entry-header><h2 class=entry-hint-parent>当 Agent 把活干完，你还怎么独立思考？</h2></header><div class=entry-content><p>封面图：原文标题卡，右侧是「卸载 — 让渡 — 投降」光谱。
 批判性思维不会自动发生。模型越强，明显错误越少，输出也越像样，人就越来越懒得再看第二眼。作者想说明的是：在大量工作已经交给 Agent 的情况下，你必须把批判性思维嵌进日常，因为默认没有谁会替你做这件事。
 文章把这个问题写成一条光谱：最上端是认知卸载——把任务委托出去，但结果的所有权还在你手里；中间是让渡——工具的输出变成了你的新输入，不再被当成待检验的假说；最底端是认知投降——AI 的输出悄悄变成了你自己的想法。作者的重点不是少用 Agent，而是在「什么都能丢给 Agent」的世界里，用可执行的习惯把独立思考保住。
-从前，批判性思维被教成这样：带着谦逊的好奇，再配上适度的怀疑，去面对新信息——先听不同的看法，再形成自己的判断。
+阅读画板 这两张图是本文的骨架：先看中心主张和要点，再看作者用的光谱来自检你站在哪里。
+文章结构
+mindmap root((批判性思维必须嵌进日常)) 诊断 提问和答案之间的空隙被压到秒 模型越强，错误越隐蔽 舒服的正确答案让人放松警惕 光谱 卸载：委托，所有权还在你 让渡：输出变成新输入，不再是假说 投降：输出悄悄变成你的想法 日常习惯 先有假说再开口 验证不只看绿灯 看清 Agent 替你做的决定 守住署名标准 带走 对自己在光谱上的位置要诚实 有意安排 Agent 来考你 思考过程
+flowchart TD A[读 Agent 的输出] --> B{能解释清楚吗?} B -->|能| C[卸载区：委托，所有权还在你] B -->|不能| D[已滑向让渡或投降] D --> E[让渡：输出变成新输入，不再当假说] D --> F[投降：输出悄悄变成你的想法] 从前，批判性思维被教成这样：带着谦逊的好奇，再配上适度的怀疑，去面对新信息——先听不同的看法，再形成自己的判断。
 这一点到今天依然成立。可越来越常见的是：我日常里已经没什么东西会逼我去批判性思考了，因为大量工作都经由 Agent（智能体）完成。
 写给那些已经彻底拥抱 agentic 工作流（并行跑多个会话，并期待模型会越来越好）的工程师和产品人，我先说清楚：我非常喜欢这些工具。写这篇文章，不是为了劝你们少用 Agent。
-我的目的，是帮你在一个「什么都能丢给 Agent」的世界里，把批判性思维保住。
-过去，我们大部分的认知处理和审美判断，发生在「提问」和「得到答案」之间的那一段空隙里。现在，这段空隙只能用秒来计。
-你越是使用 agentic 工作流，这件事就越难——但难的方式和很多人预想的不同：模型越强，明显错误的比例就越低。很多（或许是大多数？）输出写得漂亮、大体正确，却不再要求你再看一眼。
-就算你同时跑着很多个 Agent，盯着输出的眼睛，也还是只有一双。
-你必须把批判性思维嵌进自己的日常，因为默认情况下，没有谁会替你做这件事。
-这件事之所以难以自我纠正，有一部分原因是：agentic 工作流让人舒服。在忙碌的一天里，快速、悦人、常常还正确的答案，会让人松一口气——也正因为如此，警惕才那么容易松懈。
-卸载、让渡与投降 跟别人谈这件事时，我会把它描述成一条光谱：
-最上端：认知卸载（cognitive offloading）——把任务委托给 AI，但结果的所有权仍在你手里。我整天都在这么做。你也应该这么做。
-中间：让渡（deferral）——工具的输出变成了你的新输入；那个结果不再是一个待检验的假说。
-最底端：认知投降（cognitive surrender）——AI 的输出悄悄变成了你自己的想法，你觉得没必要再去核对。
-「认知投降」这一术语，由沃顿商学院的 Steven Shaw 和 Gideon Nave 提出。它恰好对上了我所看到的现象：随着信任（或者懒）增加，人们会沿着光谱往下滑。
-这种转变很少被当场察觉，因为每一步都是渐进的，而且看起来都合情合理。上一个答案你认真读过了，于是下一个就略读一下；再下一个，你只扫一眼骨架。然后有人问起某一行，你解释不出来——即便有 Agent 帮忙，也解释不出来。
-这就是认知投降。认知债务（cognitive debt）就是这样一点点积累起来的。它通常要等到你试图调用系统的心智模型、却发现这个模型并不存在时，才会被发现。
-Margaret-Anne Storey 写过，这在团队里会表现为对「共享系统理论」的理解逐渐被侵蚀。我也写过它在代码上的对应物——理解债务（comprehension debt），这个词由 Jeremy Twei 提出。
-在当时，它完全看不见：代码库看起来干干净净，测试也都过了。直到你要对系统做一次改动，才发现已经没有人真正理解它了。同样的事，也会发生在你只看了一份战略文档或规格说明的目录，就签字放行的时候。
-先说清楚：我不是在提倡做不到的事。要在脑子里维持一份大型现代代码库的完整心智模型，本来就不可能。Claude Code 团队曾公开说过，他们是按需重建理解的：需要理解某一部分时，就请 Claude 解释那一块，而不是把完整模型一直装在脑子里。
-...</p></div><footer class=entry-footer>y9 .Z | <span title='2026-12-01 08:00:00 +0800 +0800'>December 1, 2026</span> | <span>31 min</span> | <span>Shanghai</span></footer><a class=entry-link aria-label="post link to 当 Agent 把活干完，你还怎么独立思考？" href=https://blog.zhangky.com/posts/2026/12/2026-12-01-agent-critical-thinking/></a></article><footer class=page-footer><nav class=pagination><a class=next href=https://blog.zhangky.com/posts/page/2/>Next&nbsp;2/31&nbsp;»</a></nav></footer></main><footer class=footer><span>&copy; 2026 <a href=https://blog.zhangky.com/>Z's Blog</a></span> ·
+...</p></div><footer class=entry-footer>y9 .Z | <span title='2026-12-01 08:00:00 +0800 +0800'>December 1, 2026</span> | <span>33 min</span> | <span>Shanghai</span></footer><a class=entry-link aria-label="post link to 当 Agent 把活干完，你还怎么独立思考？" href=https://blog.zhangky.com/posts/2026/12/2026-12-01-agent-critical-thinking/></a></article><footer class=page-footer><nav class=pagination><a class=next href=https://blog.zhangky.com/posts/page/2/>Next&nbsp;2/31&nbsp;»</a></nav></footer></main><footer class=footer><span>&copy; 2026 <a href=https://blog.zhangky.com/>Z's Blog</a></span> ·
 <span>Powered by
 <a href=https://gohugo.io/ rel="noopener noreferrer" target=_blank>Hugo</a> &
 <a href=https://github.com/adityatelange/hugo-PaperMod/ rel=noopener target=_blank>PaperMod</a></span></footer><a href=#top aria-label="go to top" title="Go to Top (Alt + G)" class=top-link id=top-link accesskey=g><svg viewBox="0 0 12 6" fill="currentColor"><path d="M12 6H0l6-6z"/></svg></a><style>.mermaid{text-align:center;margin:2rem auto;max-width:95%;overflow-x:auto}.mermaid>svg{margin:0 auto;max-width:100%;height:auto}.mermaid flowchart{width:100%}</style><script src=https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js></script><script>window.mermaidConfig={startOnLoad:!0,theme:"default",flowchart:{useMaxWidth:!0,htmlLabels:!0,curve:"basis",width:"100%",height:"auto"},sequence:{useMaxWidth:!0},gantt:{useMaxWidth:!0}},document.addEventListener("DOMContentLoaded",function(){var e=document.querySelectorAll("code.language-mermaid");e.forEach(function(e){var n=e.parentNode,s=e.textContent,t=document.createElement("div");t.className="mermaid",t.textContent=s,n.parentNode.replaceChild(t,n)}),mermaid.initialize(window.mermaidConfig)})</script><script>let menu=document.getElementById("menu");if(menu){const e=localStorage.getItem("menu-scroll-position");e&&(menu.scrollLeft=parseInt(e,10)),menu.onscroll=function(){localStorage.setItem("menu-scroll-position",menu.scrollLeft)}}document.querySelectorAll('a[href^="#"]').forEach(e=>{e.addEventListener("click",function(e){e.preventDefault();var t=this.getAttribute("href").substr(1);window.matchMedia("(prefers-reduced-motion: reduce)").matches?document.querySelector(`[id='${decodeURIComponent(t)}']`).scrollIntoView():document.querySelector(`[id='${decodeURIComponent(t)}']`).scrollIntoView({behavior:"smooth"}),t==="top"?history.replaceState(null,null," "):history.pushState(null,null,`#${t}`)})})</script><script>var mybutton=document.getElementById("top-link");window.onscroll=function(){document.body.scrollTop>800||document.documentElement.scrollTop>800?(mybutton.style.visibility="visible",mybutton.style.opacity="1"):(mybutton.style.visibility="hidden",mybutton.style.opacity="0")}</script><script>document.getElementById("theme-toggle").addEventListener("click",()=>{const e=document.querySelector("html");e.dataset.theme==="dark"?(e.dataset.theme="light",localStorage.setItem("pref-theme","light")):(e.dataset.theme="dark",localStorage.setItem("pref-theme","dark"))})</script></body></html>
