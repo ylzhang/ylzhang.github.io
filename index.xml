@@ -11,8 +11,53 @@
     </image>
     <generator>Hugo -- 0.171.0</generator>
     <language>zh-cn</language>
-    <lastBuildDate>Sat, 05 Dec 2026 07:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 21:00:00 +0800</lastBuildDate>
     <atom:link href="https://blog.zhangky.com/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>改变我人生的深度工作惯例（每天早晨一小时）</title>
+      <link>https://blog.zhangky.com/posts/2026/12/2026-12-05-deep-work-routine/</link>
+      <pubDate>Sat, 05 Dec 2026 21:00:00 +0800</pubDate>
+      <guid>https://blog.zhangky.com/posts/2026/12/2026-12-05-deep-work-routine/</guid>
+      <description>&lt;p&gt;&lt;img alt=&#34;封面：The deep work routine that changed my life&#34; loading=&#34;lazy&#34; src=&#34;https://blog.zhangky.com/images/posts/2026/12/deep-work-routine-cover.jpg&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;封面图：原文标题卡——「The deep work routine that changed my life（1 hour every morning）」。&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;如果你能花 8 小时为别人的梦想打工，就能花 1 小时为自己的梦想做事；但这一小时怎么用，决定了一切。作者想说明的是：每天早晨用一小时，做对理想生活推进最大的那一件事，坚持半年到一年，就能积累出可观的杠杆；忙忙碌碌并不高贵，投身自己的终身事业、先做最高杠杆的事，才是关键。文中关于粉丝数、收入与流量推算等数据均出自原文，未独立核实。&lt;/p&gt;
+&lt;p&gt;文章按四条线展开：忙碌与地位的历史翻转、自我雇佣如何回归常态、为何必须投身终身事业，以及「每天一小时」的深度工作惯例如何落到产品与内容上。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;阅读画板&#34;&gt;阅读画板&lt;/h2&gt;
+&lt;p&gt;这两张图是本文的骨架：先看四段论证如何收束到杠杆，再看早晨一小时惯例怎么落地。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;文章结构&lt;/strong&gt;&lt;/p&gt;
+&lt;pre tabindex=&#34;0&#34;&gt;&lt;code class=&#34;language-mermaid&#34; data-lang=&#34;mermaid&#34;&gt;mindmap
+  root((每天一小时最高杠杆工作))
+    忙碌地位翻转
+      历史上忙碌属于底层义务
+      「我太忙」曾变身荣誉勋章
+      思考与创造将成为高地位标志
+    自我雇佣回归
+      现代「工作」只是短暂实验
+      电子村屋：工作重回家里
+      创作者 = 现代文艺复兴生活方式
+    投身终身事业
+      不是什么都死了
+      不要什么都自己造
+      找准那一件事并做到极致
+    杠杆与一小时惯例
+      代码与媒体是无需许可的杠杆
+      产品 × 流量
+      早晨一小时先做最高杠杆
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;&lt;strong&gt;深度工作惯例&lt;/strong&gt;&lt;/p&gt;
+&lt;pre tabindex=&#34;0&#34;&gt;&lt;code class=&#34;language-mermaid&#34; data-lang=&#34;mermaid&#34;&gt;flowchart TD
+  A[每天早晨留出 1 小时] --&amp;gt; B[问：今天只做一件事&amp;lt;br/&amp;gt;什么最能推向目标?]
+  B --&amp;gt; C[执行最高优先级&amp;lt;br/&amp;gt;最高杠杆任务]
+  C --&amp;gt; D{有产品吗?}
+  D --&amp;gt;|没有| E[用这一小时做产品]
+  D --&amp;gt;|有了| F[用这一小时写内容]
+  E --&amp;gt; G[坚持按天推进&amp;lt;br/&amp;gt;以一年为尺度]
+  F --&amp;gt; G
+  G --&amp;gt; H[再加到 2–3 小时]
+  H --&amp;gt; I[产品与内容并行复利&amp;lt;br/&amp;gt;睡后仍在替你工作]
+&lt;/code&gt;&lt;/pre&gt;&lt;hr&gt;
+&lt;p&gt;如果你能花 8 小时为别人的梦想打工，就能花 1 小时为自己的梦想做事。&lt;/p&gt;</description>
+    </item>
     <item>
       <title>你的编程 Agent 让你成了管理者</title>
       <link>https://blog.zhangky.com/posts/2026/12/2026-12-05-coding-agents-made-you-a-manager/</link>
