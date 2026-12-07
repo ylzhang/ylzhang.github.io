@@ -9,10 +9,60 @@
       <url>https://blog.zhangky.com/images/logo.svg</url>
       <link>https://blog.zhangky.com/images/logo.svg</link>
     </image>
-    <generator>Hugo -- 0.171.0</generator>
+    <generator>Hugo -- 0.171.1</generator>
     <language>zh-cn</language>
-    <lastBuildDate>Sat, 05 Dec 2026 21:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 09:00:00 +0800</lastBuildDate>
     <atom:link href="https://blog.zhangky.com/categories/technology/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>为什么2027是AI的user之年?</title>
+      <link>https://blog.zhangky.com/posts/2026/12/2026-12-07-ai-user-year/</link>
+      <pubDate>Mon, 07 Dec 2026 09:00:00 +0800</pubDate>
+      <guid>https://blog.zhangky.com/posts/2026/12/2026-12-07-ai-user-year/</guid>
+      <description>&lt;p&gt;&lt;img alt=&#34;封面：为什么2027是AI的user之年?&#34; loading=&#34;lazy&#34; src=&#34;https://blog.zhangky.com/images/posts/2026/12/ai-user-year-cover.jpg&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;封面图：原文配图——左侧成排空椅隐入暗处，右侧一人独坐橙椅。&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;「User 之年」在这篇里不是一句「以用户为中心」的口号，而是作者给 2027 贴的一张资产重估标签。他把近年技术主线排成 2023 LLM、2024 agent、2025 RL、2026 continual learning，再把 2027 标成 USER：能被自动验证的任务会很快被 AI 做掉，真正稀缺的是人侧判断、私有情境，以及别人真愿意花的时间与金钱。&lt;/p&gt;
+&lt;p&gt;作者认为：所有只跟「事」打交道、不跟「人」打交道的东西，都在迅速贬值；下一步最值钱的，是把人心里模糊的「好不好」拆成可检验、又对齐人类偏好的规则。文中「2026 年 RH 被 kill」、公开 benchmark「大约四个月被刷穿一次」等说法没有给出可独立核对的来源，应视为作者断言。&lt;/p&gt;
+&lt;p&gt;下文先说明这个说法的含义，再梳理作者的观点、证据与逻辑，对照 X 上相近评价，最后给出推荐总结译，而非全文翻译。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;阅读画板&#34;&gt;阅读画板&lt;/h2&gt;
+&lt;p&gt;这两张图是本文的骨架：先看作者如何把年份标签收束到人侧资源，再看这条论证怎么走到「去找 user」。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;文章结构&lt;/strong&gt;&lt;/p&gt;
+&lt;pre tabindex=&#34;0&#34;&gt;&lt;code class=&#34;language-mermaid&#34; data-lang=&#34;mermaid&#34;&gt;mindmap
+  root((2027 是 USER 之年))
+    可验证任务贬值
+      有 verifiable reward 就会被攻克
+      通用 agent 价值靠近 token
+      可刷指标不再说明质量
+    有效度量只剩两样
+      别人拿不到的人侧资源
+      用户愿意花的时间与金钱
+    稀缺的 human judgment
+      专家暗默知识
+      稀缺现场 context
+      跨周跨月组织记忆
+    Formalization
+      把模糊判断写成可检验规则
+      先定义什么叫好再优化
+      去找 user、去学 sales
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;&lt;strong&gt;论证逻辑&lt;/strong&gt;&lt;/p&gt;
+&lt;pre tabindex=&#34;0&#34;&gt;&lt;code class=&#34;language-mermaid&#34; data-lang=&#34;mermaid&#34;&gt;flowchart TD
+  A[任务有可验证奖励] --&amp;gt; B[很快被 AI 攻克]
+  B --&amp;gt; C[通用 agent 能稳定完成的事&amp;lt;br/&amp;gt;价值靠近 token 成本]
+  C --&amp;gt; D[刷得出来的指标失效]
+  D --&amp;gt; E{还站得住的度量}
+  E --&amp;gt; F[别人拿不到的判断与情境]
+  E --&amp;gt; G[用户愿意花的时间与金钱]
+  F --&amp;gt; H[公开明显的知识已在模型里]
+  H --&amp;gt; I[不明显的部分只在人脑]
+  G --&amp;gt; J[愿意看不等于愿意用]
+  J --&amp;gt; K[垂类赢在屏幕外的工作流]
+  I --&amp;gt; L[Formalization]
+  K --&amp;gt; L
+  L --&amp;gt; M[去找 user&amp;lt;br/&amp;gt;去学 sales&amp;lt;br/&amp;gt;把模糊判断写成白盒规则]
+&lt;/code&gt;&lt;/pre&gt;&lt;hr&gt;
+&lt;h2 id=&#34;什么是user-之年&#34;&gt;什么是「User 之年」&lt;/h2&gt;
+&lt;p&gt;在这篇讨论里，「User 之年 / 用户 AI 之年」不是产品经理口中的 persona 口号，更接近一次资产重估：前几年行业主要在把「能算、能做、能过验证器」的能力往下砸成本；到了 2027，真正稀缺的不再是把题做出来，而是——&lt;/p&gt;</description>
+    </item>
     <item>
       <title>改变我人生的深度工作惯例（每天早晨一小时）</title>
       <link>https://blog.zhangky.com/posts/2026/12/2026-12-05-deep-work-routine/</link>
