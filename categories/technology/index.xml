@@ -11,8 +11,54 @@
     </image>
     <generator>Hugo -- 0.171.1</generator>
     <language>zh-cn</language>
-    <lastBuildDate>Mon, 07 Dec 2026 09:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 10:00:00 +0800</lastBuildDate>
     <atom:link href="https://blog.zhangky.com/categories/technology/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>解剖一座 AI 软件工厂</title>
+      <link>https://blog.zhangky.com/posts/2026/12/2026-12-07-ai-software-factory/</link>
+      <pubDate>Mon, 07 Dec 2026 10:00:00 +0800</pubDate>
+      <guid>https://blog.zhangky.com/posts/2026/12/2026-12-07-ai-software-factory/</guid>
+      <description>&lt;p&gt;&lt;img alt=&#34;封面：Anatomy of an AI Software Factory&#34; loading=&#34;lazy&#34; src=&#34;https://blog.zhangky.com/images/posts/2026/12/ai-software-factory-cover.jpg&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;封面图：原文标题卡——「Anatomy of an AI Software Factory / many agents, one process, code you can trust」。右侧是 &lt;code&gt;factory/&lt;/code&gt; 产线与 &lt;code&gt;spec-writer.md&lt;/code&gt;、&lt;code&gt;builder.md&lt;/code&gt;、&lt;code&gt;evaluator.md&lt;/code&gt;、&lt;code&gt;approver.md&lt;/code&gt; 四个工位。&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;多数人只开一个 coding agent，自己盯着每一份 diff；真正把产量拉到「一个月几千个 PR」的人，靠的不是更强的模型，而是包在 agent 外面的&lt;strong&gt;流程&lt;/strong&gt;：谁做什么、谁来验收、坏变更在落地前被谁拦住。作者认为，这套流程就是一座 &lt;strong&gt;AI 软件工厂&lt;/strong&gt;；他自己用 Claude Code 的普通文件搭了一座，在演示应用 Paper Tracker 上跑真实工单，并把工厂拆成八个可读写的部件开源出来。&lt;/p&gt;
+&lt;p&gt;文中你将看到：如何把交付拆成「一工位一职」的站点、用 git worktree 并行而不互相踩脚、让建造者永远不能给自己打分、用硬规则决定哪些变更必须见人，以及如何把工厂装进自己的仓库。Lauren Tan 月合入 3127 个 PR、Stripe 每周上千个 agent PR、Spotify「数百万次」自动维护合入等数字均出自原文引用，未独立核实。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;阅读画板&#34;&gt;阅读画板&lt;/h2&gt;
+&lt;p&gt;下面两张图先把实践骨架摊开：一张是工厂八部件与四条设计原则；一张是一张工单从进线到合入的检查路径。配图里的流程图、截图与代码块，是后文译文要落到的操作细节。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;结构：八个工位 + 四条原则&lt;/strong&gt;&lt;/p&gt;
+&lt;pre tabindex=&#34;0&#34;&gt;&lt;code class=&#34;language-mermaid&#34; data-lang=&#34;mermaid&#34;&gt;mindmap
+  root((AI 软件工厂))
+    进线 Intake
+      factory/tickets/*.md
+      GitHub issue + factory 标签
+    台账 Ledger
+      状态 ready→merged
+      仅督导更新
+    工单 Spec
+      3–6 条可验收标准
+      每条点名测试或截图
+    隔离工位
+      一 builder 一 worktree
+      互看不到半成品
+    Builder
+      一票一会话
+      自写测试并提交
+    独立验收 Evaluator
+      只读、无编辑工具
+      自采证据再打分
+    闸门与合入队列
+      check-edit.sh / builder-gate.sh
+      一次合入一分支并复跑检查
+    度量与改善
+      factory/runs/*.json
+      kaizen.md 改线本身
+    四条原则
+      先定义完成再建造
+      一 builder 一工位
+      建造者不自评
+      记录每次运行并改线
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;&lt;strong&gt;实践路径：一张工单怎么过线&lt;/strong&gt;&lt;/p&gt;</description>
+    </item>
     <item>
       <title>为什么2027是AI的user之年?</title>
       <link>https://blog.zhangky.com/posts/2026/12/2026-12-07-ai-user-year/</link>
