@@ -9,10 +9,47 @@
       <url>https://blog.zhangky.com/images/logo.svg</url>
       <link>https://blog.zhangky.com/images/logo.svg</link>
     </image>
-    <generator>Hugo -- 0.171.1</generator>
+    <generator>Hugo -- 0.171.2</generator>
     <language>zh-cn</language>
-    <lastBuildDate>Mon, 07 Dec 2026 10:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 09:00:00 +0800</lastBuildDate>
     <atom:link href="https://blog.zhangky.com/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>AI 时代，该集权的是底座，不是需求</title>
+      <link>https://blog.zhangky.com/posts/2026/12/2026-12-08-ai-org-base-not-requirements/</link>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0800</pubDate>
+      <guid>https://blog.zhangky.com/posts/2026/12/2026-12-08-ai-org-base-not-requirements/</guid>
+      <description>&lt;p&gt;&lt;img alt=&#34;封面：AI 时代，该集权的是底座，不是需求&#34; loading=&#34;lazy&#34; src=&#34;https://blog.zhangky.com/images/posts/2026/12/ai-org-base-cover.jpg&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;封面：组织在 AI 下追求的四个目标——端到端结果、共享底座、结果所有权与局部自治、流程与沉淀。&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;AI Agent 正在改变工作和产品的组织方式。用户要的常常不是一个品类、一张工单，而是一整段被办完的事。当交付的基本单位从「一个功能」变成「一个结果」，组织围绕什么来搭，就成了比上多少 AI 工具更要紧的问题。&lt;/p&gt;
+&lt;p&gt;我想先把这个问题说清楚：&lt;strong&gt;AI 之下，一个技术组织到底在追求什么？&lt;/strong&gt; 在我看来，它追求的是四个目标：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;端到端的结果。&lt;/strong&gt; 衡量成功的，是一整段旅程有没有被办完，而不是某张需求单、某个单品或某次职能交接有没有完成。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;可复用、能复利的共享底座。&lt;/strong&gt; 数据、模型、Agent 运行时、评测和调度要沉淀为公司资产，而不是某个项目做完就散掉的副产品。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;结果所有权加局部自治。&lt;/strong&gt; 有人贴近业务现场，为整段结果负责；各个业务仍然自己决定那一段怎么经营。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;流程与沉淀成为默认产品。&lt;/strong&gt; 评测集、运行记录、打法手册和可复用模式，要和功能本身一起交付；只提速、不留能力，不算成功。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;这四个目标放在一起，就指向一个判断：AI 时代的技术组织应当更集权，&lt;strong&gt;但该集权的是底座，不是把每一条需求收到老板桌上。&lt;/strong&gt; 流程和沉淀，比松散的「做需求」队伍更重要；在底座上创新，业务才能飞得更快。&lt;/p&gt;
+&lt;p&gt;携程近期的组织方向，可以作为轻量的案例。强调Next出品、华文的报道《孙洁掌舵十年，携程不要诸侯了》提到，携程正走向技术底座集中、按旅程而非品类切分业务，并在基层试点 DRI（直接负责人）式的「产研融合」。它在这里只作为案例，用来说明上面四个目标。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;阅读画板&#34;&gt;阅读画板&lt;/h2&gt;
+&lt;p&gt;&lt;img alt=&#34;画板一：AI 之下，组织追求的四个目标&#34; loading=&#34;lazy&#34; src=&#34;https://blog.zhangky.com/images/posts/2026/12/ai-org-base-board-01.png&#34;&gt;&lt;/p&gt;
+&lt;p&gt;（图注：AI 时代的技术组织围绕四个目标运转——端到端的结果、可复用能复利的共享底座、结果所有权加局部自治、流程与沉淀成为默认产品；四个目标汇成同一个判断：该集权的是底座，不是需求。）&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&#34;画板二：现场所有权 × 集权底座——两面缺一不可&#34; loading=&#34;lazy&#34; src=&#34;https://blog.zhangky.com/images/posts/2026/12/ai-org-base-board-02.png&#34;&gt;&lt;/p&gt;
+&lt;p&gt;（图注：左侧 DRI / FDE 式小队在一线对整段结果负责，右侧共享底座沉淀数据、模型、运行时与评测；中间的回流让一线跑通的打法回到底座、变成可复用能力。只有现场会把「做需求」做得更快，只有底座会变成重型中台。）&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;目标一端到端的结果而不是一张张需求单&#34;&gt;目标一：端到端的结果，而不是一张张需求单&lt;/h2&gt;
+&lt;p&gt;据那篇报道转述，携程管理层在财报电话会上提到，使用行程规划工具 Trip.Planner 的用户，跨买两个及以上品类的概率是普通用户的五倍多。数字要打折：会主动点开行程规划的人，本来就更可能是出远门、会同时订机票和酒店的旅客，五倍差距里有多少是 AI 真正带来的增量，拆不开。但方向不虚。&lt;strong&gt;AI 助手要做的，不是帮人单独订掉一间房，而是把机票、酒店、门票、接送机连成一趟行程。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;这背后是一个更普遍的变化：Agent 一旦开始替用户把事办完，用户衡量的就是「这件事最后成没成」。中间交接过几次、每个环节各自做得好不好，用户并不关心。产品的单位从单品变成了整段旅程，工作的单位也随之从「改一个接口、交一个需求」变成「看整段结果有没有达成」。&lt;/p&gt;
+&lt;p&gt;问题在于，很多组织考核和排期的单位还是旧的。按单品、单票、单团队算局部最优，每个环节都可以报「已完成」，整段却可能失败。所以第一个目标不是「更快交付需求」，而是&lt;strong&gt;让组织的成功标准，和用户对整段结果的标准对齐&lt;/strong&gt;。&lt;/p&gt;
+&lt;h2 id=&#34;目标二共享底座要成为公司资产&#34;&gt;目标二：共享底座要成为公司资产&lt;/h2&gt;
+&lt;p&gt;第一个目标决定了第二个。要交付整段旅程，数据就得跨品类打通，工具、权限和模型调用得是同一套，评测也要用同一把尺去量整段结果，而不是每个团队各量各的。这些东西如果分散在各条业务线里，每一次跨业务的尝试都要从零协调。&lt;/p&gt;
+&lt;p&gt;所以我说的「集权」，是把这些公共部分收拢起来：数据要能被各条业务共同使用，而不是锁在各自的库里；模型、Agent 运行时、工具调用和权限应当是同一套；评测独立于做需求的团队，用统一口径衡量端到端结果；算力、排期、流量和预算按什么规则分配，也需要有人做取舍。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;集权不是把创新收走，而是把创新所依赖的公共部分收拢，避免每个业务单元都去造一套只有自己能用的底座。&lt;/strong&gt; 每一条业务线自己搭一套助手，看起来快，其实把后路锁死了：数据格式不同、权限不同、评测口径不同，一条线上跑通的经验很难搬到相邻的业务。反过来，底座是共用的，评测集中了，一条线上发现的失败模式就能变成其他线默认要过的检查；分配规则集中了，稀缺的数据和算力就不容易被最会抢资源的部门拿走，而能按整段结果来排。这样的改进每做一次，所有业务都能用上。&lt;/p&gt;
+&lt;h2 id=&#34;目标三现场有人扛结果业务仍有局部自治&#34;&gt;目标三：现场有人扛结果，业务仍有局部自治&lt;/h2&gt;
+&lt;p&gt;底座集中，解决不了「谁对整段结果负责」的问题。这正是 DRI 和 FDE 这两个概念值得放在一起看的地方。&lt;/p&gt;
+&lt;p&gt;据报道，携程在基层推动「产研融合」：产品、研发、运营按项目重组，由一名直接负责人（DRI）统管，内部的说法是「人人都是全栈，人人都是产品经理」。报道给出的理由是，AI 工具把一个小团队能干的活放大之后，职能之间、事业部之间层层协调，就从过去必要的分工变成了拖慢效率的成本。&lt;/p&gt;
+&lt;p&gt;行业里的 FDE（Forward Deployed Engineer，前线部署工程师），走的是相似的思路。以 OpenAI 公开描述的 FDE 工作方式为例，它通常是这样一条链路：嵌入业务团队，观察真实工作流；从结果出发，和业务一起定义可衡量的成功标准；用业务自己的数据和系统做出原型，在生产环境中验证，尤其要测有代表性的难例；接入权限、监控和必要的人工复核后上线；最后，把跑通的工作流、领域经验和集成打包成可复用的能力，交给团队自己使用和扩展，再把一线发现的问题反馈给产品和平台。一句话：&lt;strong&gt;在现场拿到结果，再让结果可复制。&lt;/strong&gt;&lt;/p&gt;</description>
+    </item>
     <item>
       <title>解剖一座 AI 软件工厂</title>
       <link>https://blog.zhangky.com/posts/2026/12/2026-12-07-ai-software-factory/</link>

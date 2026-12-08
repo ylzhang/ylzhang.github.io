@@ -9,15 +9,29 @@
       <url>https://blog.zhangky.com/images/logo.svg</url>
       <link>https://blog.zhangky.com/images/logo.svg</link>
     </image>
-    <generator>Hugo -- 0.171.1</generator>
+    <generator>Hugo -- 0.171.2</generator>
     <language>zh-cn</language>
-    <lastBuildDate>Mon, 07 Dec 2026 10:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 09:00:00 +0800</lastBuildDate>
     <atom:link href="https://blog.zhangky.com/tags/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>AI</title>
       <link>https://blog.zhangky.com/tags/ai/</link>
-      <pubDate>Mon, 07 Dec 2026 10:00:00 +0800</pubDate>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0800</pubDate>
       <guid>https://blog.zhangky.com/tags/ai/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>技术管理</title>
+      <link>https://blog.zhangky.com/tags/%E6%8A%80%E6%9C%AF%E7%AE%A1%E7%90%86/</link>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0800</pubDate>
+      <guid>https://blog.zhangky.com/tags/%E6%8A%80%E6%9C%AF%E7%AE%A1%E7%90%86/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>组织</title>
+      <link>https://blog.zhangky.com/tags/%E7%BB%84%E7%BB%87/</link>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0800</pubDate>
+      <guid>https://blog.zhangky.com/tags/%E7%BB%84%E7%BB%87/</guid>
       <description></description>
     </item>
     <item>
