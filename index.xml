@@ -11,28 +11,8 @@
     </image>
     <generator>Hugo -- 0.172.0</generator>
     <language>zh-cn</language>
-    <lastBuildDate>Wed, 09 Dec 2026 10:54:00 +0800</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 09:00:00 +0800</lastBuildDate>
     <atom:link href="https://blog.zhangky.com/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>国际航空供应链之多币种结算体系</title>
-      <link>https://blog.zhangky.com/posts/2026/12/2026-12-09-airline-multicurrency-settlement/</link>
-      <pubDate>Wed, 09 Dec 2026 10:54:00 +0800</pubDate>
-      <guid>https://blog.zhangky.com/posts/2026/12/2026-12-09-airline-multicurrency-settlement/</guid>
-      <description>&lt;p&gt;月末对账，财务把一笔已经出票的国际机票摊开。旅客那边已经付清：OTA 或 TMC 按收款当时的 C 端汇率，把用户的款收了进来。另一头，航司或分销商的结算单按约定的结算币种来，采购付款用的是供应链约定汇率。两边各自的记录都能对上，放到一起，中间却留着一截差额。&lt;/p&gt;
-&lt;p&gt;这截差额不一定是算错了。更常见的情况是，收款进来的口径，和采购付出的口径，本来就不是同一个汇率。系统如果只留了一个汇率，或者拿用户付款时的汇率去解释上游扣款，这截差额就会被说成「差不多对得上」。&lt;/p&gt;
-&lt;p&gt;从这里往回看，同一笔跨境机票经过了两段关系。一段在用户和渠道之间，要解决的是把款收到。另一段在渠道和航司、分销商之间，要解决的是按约定结算，并且对得上账。下面从查询开始，顺着成交的顺序，把这两段里的角色和币种分开看。&lt;/p&gt;
-&lt;h2 id=&#34;01-从查询到成交一笔跨境机票怎么走完&#34;&gt;01 从查询到成交，一笔跨境机票怎么走完&lt;/h2&gt;
-&lt;p&gt;旅客在 OTA App 或 TMC 预订界面里搜一段国际航线，表面上是选航班、加行李、选座位、确认报价，再付钱、等出票。往里看，同一笔订单会先后经过好几段完全不同的关系。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;查询与报价。&lt;/strong&gt; 用户发起搜索；OTA 或 TMC 向 GDS、NDC 直连或聚合商要运价。航司（或经分销商）返回的是报价币种下的票价、税费和辅营。这一步决定「卖什么、按什么币种标价」，还不涉及谁向谁付钱。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;组单与下单。&lt;/strong&gt; 用户选好航班和附加服务，渠道生成订单。此时系统里通常已经有了展示币种：搜索列表、详情页、行程单上给用户看的货币。展示币种可以和报价币种不同；若只是参考折算，界面需要标明近似值，避免被理解成锁价。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;支付。&lt;/strong&gt; 用户在结账页选择支付方式，真正送去授权的是支付币种。这一步的目标很明确：&lt;strong&gt;把用户的款收到&lt;/strong&gt;。多币种支持、统一资金风控、&lt;strong&gt;C 端汇率&lt;/strong&gt;，都服务于这一步。面向全球化，或按市场做 local to local 时，用户端要考虑的事情会更多——本地支付覆盖、展示与扣款口径、风控与拒付材料——但这些主要仍落在 C 端。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;出票。&lt;/strong&gt; 渠道确认收款后，按与航司或分销商的约定出票。出票身份、商户主体（merchant of record）是渠道还是航司，会决定收单合同、拒付责任和退款指令发给谁。用户已经付完钱，不等于上游出票义务已经完成；两者之间常靠虚拟卡、协议账户或 BSP / ARC 出票能力衔接。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;结算与对账。&lt;/strong&gt; 钱还要在渠道与航司、分销商之间结清。合作方的结算币种相对稳定，按协议走 BSP / ARC 汇缴、供应商结算或企业支付网络扣款；采购发生实时支付时，用的是 &lt;strong&gt;供应链约定汇率&lt;/strong&gt;。这一步的核心是 &lt;strong&gt;结算和对账&lt;/strong&gt;，不是再去迁就用户偏好的支付币种，也不是套用收款时的 C 端汇率。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;记账。&lt;/strong&gt; 财务总账、预算、管理报表使用记账本位币。C 端汇率快照与供应链约定汇率快照都要贯穿订单生命周期，不能互相覆盖；退改签按原成交支付币种和原成交金额组件处理，不按今日牌价重算。&lt;/p&gt;
-&lt;p&gt;同一笔订单里，用户、OTA、TMC、航司、分销商各自站在不同段落。用户关心能不能用顺手的方式和币种付清；OTA / TMC 既要在对客侧把款收上来，又要在供应链侧把账结出去；航司既看直销转化与受理成本，也看间接渠道里代理用什么工具、什么币种向自己汇缴；分销商 / 传统代理则大量活在 BSP / ARC 汇款周期、额度与发卡出票的节奏里。后面要看的，是约定结算币种、采购约定汇率、汇缴与对账、出票付款工具、联运清算与商户主体。&lt;/p&gt;
-&lt;p&gt;&lt;img alt=&#34;阅读画板 01｜从查询到成交：角色站在哪一段&#34; loading=&#34;lazy&#34; src=&#34;https://blog.zhangky.com/images/posts/2026/12/board-01-journey-roles.png&#34;&gt;&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;图注：正向六段——查询报价 → 组单下单 → 用户支付 → 出票 → 供应链结算 → 记账。用户主要出现在查询到支付；OTA / TMC 贯穿组单、收款与向上游出票结算；航司与分销商在报价端提供运价，在出票与结算端收妥约定币种下的票款。下方标出同一时间线上先后出现的两件事，以及两套汇率：C 端收款用 C 端汇率，供应链采购支付用约定汇率。&lt;/em&gt;&lt;/p&gt;</description>
-    </item>
     <item>
       <title>AI 时代，该集权的是底座，不是需求</title>
       <link>https://blog.zhangky.com/posts/2026/12/2026-12-08-ai-org-base-not-requirements/</link>
@@ -1458,6 +1438,26 @@ Harness不是静态的配套系统，而是&amp;quot;驯化&amp;quot;通用智�
 &lt;p&gt;顶级风投投的不是想法，是能持续执行的人。而能持续执行的人，是在硬核环境中磨出来的。&lt;/p&gt;
 &lt;p&gt;22岁去打磨，25岁再出击。&lt;/p&gt;
 &lt;p&gt;这是顶级资本用真金白银验证过的路径。选一条主线，死磕到底。剩下的，交给时间。&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>国际航空供应链之多币种结算体系</title>
+      <link>https://blog.zhangky.com/posts/2026/12/2026-12-09-airline-multicurrency-settlement/</link>
+      <pubDate>Sun, 03 May 2026 10:54:00 +0800</pubDate>
+      <guid>https://blog.zhangky.com/posts/2026/12/2026-12-09-airline-multicurrency-settlement/</guid>
+      <description>&lt;p&gt;月末对账，财务把一笔已经出票的国际机票摊开。旅客那边已经付清：OTA 或 TMC 按收款当时的 C 端汇率，把用户的款收了进来。另一头，航司或分销商的结算单按约定的结算币种来，采购付款用的是供应链约定汇率。两边各自的记录都能对上，放到一起，中间却留着一截差额。&lt;/p&gt;
+&lt;p&gt;这截差额不一定是算错了。更常见的情况是，收款进来的口径，和采购付出的口径，本来就不是同一个汇率。系统如果只留了一个汇率，或者拿用户付款时的汇率去解释上游扣款，这截差额就会被说成「差不多对得上」。&lt;/p&gt;
+&lt;p&gt;从这里往回看，同一笔跨境机票经过了两段关系。一段在用户和渠道之间，要解决的是把款收到。另一段在渠道和航司、分销商之间，要解决的是按约定结算，并且对得上账。下面从查询开始，顺着成交的顺序，把这两段里的角色和币种分开看。&lt;/p&gt;
+&lt;h2 id=&#34;01-从查询到成交一笔跨境机票怎么走完&#34;&gt;01 从查询到成交，一笔跨境机票怎么走完&lt;/h2&gt;
+&lt;p&gt;旅客在 OTA App 或 TMC 预订界面里搜一段国际航线，表面上是选航班、加行李、选座位、确认报价，再付钱、等出票。往里看，同一笔订单会先后经过好几段完全不同的关系。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;查询与报价。&lt;/strong&gt; 用户发起搜索；OTA 或 TMC 向 GDS、NDC 直连或聚合商要运价。航司（或经分销商）返回的是报价币种下的票价、税费和辅营。这一步决定「卖什么、按什么币种标价」，还不涉及谁向谁付钱。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;组单与下单。&lt;/strong&gt; 用户选好航班和附加服务，渠道生成订单。此时系统里通常已经有了展示币种：搜索列表、详情页、行程单上给用户看的货币。展示币种可以和报价币种不同；若只是参考折算，界面需要标明近似值，避免被理解成锁价。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;支付。&lt;/strong&gt; 用户在结账页选择支付方式，真正送去授权的是支付币种。这一步的目标很明确：&lt;strong&gt;把用户的款收到&lt;/strong&gt;。多币种支持、统一资金风控、&lt;strong&gt;C 端汇率&lt;/strong&gt;，都服务于这一步。面向全球化，或按市场做 local to local 时，用户端要考虑的事情会更多——本地支付覆盖、展示与扣款口径、风控与拒付材料——但这些主要仍落在 C 端。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;出票。&lt;/strong&gt; 渠道确认收款后，按与航司或分销商的约定出票。出票身份、商户主体（merchant of record）是渠道还是航司，会决定收单合同、拒付责任和退款指令发给谁。用户已经付完钱，不等于上游出票义务已经完成；两者之间常靠虚拟卡、协议账户或 BSP / ARC 出票能力衔接。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;结算与对账。&lt;/strong&gt; 钱还要在渠道与航司、分销商之间结清。合作方的结算币种相对稳定，按协议走 BSP / ARC 汇缴、供应商结算或企业支付网络扣款；采购发生实时支付时，用的是 &lt;strong&gt;供应链约定汇率&lt;/strong&gt;。这一步的核心是 &lt;strong&gt;结算和对账&lt;/strong&gt;，不是再去迁就用户偏好的支付币种，也不是套用收款时的 C 端汇率。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;记账。&lt;/strong&gt; 财务总账、预算、管理报表使用记账本位币。C 端汇率快照与供应链约定汇率快照都要贯穿订单生命周期，不能互相覆盖；退改签按原成交支付币种和原成交金额组件处理，不按今日牌价重算。&lt;/p&gt;
+&lt;p&gt;同一笔订单里，用户、OTA、TMC、航司、分销商各自站在不同段落。用户关心能不能用顺手的方式和币种付清；OTA / TMC 既要在对客侧把款收上来，又要在供应链侧把账结出去；航司既看直销转化与受理成本，也看间接渠道里代理用什么工具、什么币种向自己汇缴；分销商 / 传统代理则大量活在 BSP / ARC 汇款周期、额度与发卡出票的节奏里。后面要看的，是约定结算币种、采购约定汇率、汇缴与对账、出票付款工具、联运清算与商户主体。&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&#34;阅读画板 01｜从查询到成交：角色站在哪一段&#34; loading=&#34;lazy&#34; src=&#34;https://blog.zhangky.com/images/posts/2026/12/board-01-journey-roles.png&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;图注：正向六段——查询报价 → 组单下单 → 用户支付 → 出票 → 供应链结算 → 记账。用户主要出现在查询到支付；OTA / TMC 贯穿组单、收款与向上游出票结算；航司与分销商在报价端提供运价，在出票与结算端收妥约定币种下的票款。下方标出同一时间线上先后出现的两件事，以及两套汇率：C 端收款用 C 端汇率，供应链采购支付用约定汇率。&lt;/em&gt;&lt;/p&gt;</description>
     </item>
     <item>
       <title>Harness：AI编程的中间站还是终点站？</title>
