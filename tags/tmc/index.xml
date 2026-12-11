@@ -11,12 +11,12 @@
     </image>
     <generator>Hugo -- 0.172.0</generator>
     <language>zh-cn</language>
-    <lastBuildDate>Sun, 03 May 2026 10:54:00 +0800</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 10:54:00 +0800</lastBuildDate>
     <atom:link href="https://blog.zhangky.com/tags/tmc/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>国际航空供应链之多币种结算体系</title>
       <link>https://blog.zhangky.com/posts/2026/12/2026-12-09-airline-multicurrency-settlement/</link>
-      <pubDate>Sun, 03 May 2026 10:54:00 +0800</pubDate>
+      <pubDate>Wed, 09 Dec 2026 10:54:00 +0800</pubDate>
       <guid>https://blog.zhangky.com/posts/2026/12/2026-12-09-airline-multicurrency-settlement/</guid>
       <description>&lt;p&gt;月末对账，财务把一笔已经出票的国际机票摊开。旅客那边已经付清：OTA 或 TMC 按收款当时的 C 端汇率，把用户的款收了进来。另一头，航司或分销商的结算单按约定的结算币种来，采购付款用的是供应链约定汇率。两边各自的记录都能对上，放到一起，中间却留着一截差额。&lt;/p&gt;
 &lt;p&gt;这截差额不一定是算错了。更常见的情况是，收款进来的口径，和采购付出的口径，本来就不是同一个汇率。系统如果只留了一个汇率，或者拿用户付款时的汇率去解释上游扣款，这截差额就会被说成「差不多对得上」。&lt;/p&gt;
