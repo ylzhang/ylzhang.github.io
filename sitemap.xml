@@ -2,22 +2,37 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://blog.zhangky.com/categories/</loc>
+    <lastmod>2026-12-22T09:00:00+08:00</lastmod>
+  </url><url>
+    <loc>https://blog.zhangky.com/</loc>
+    <lastmod>2026-12-22T09:00:00+08:00</lastmod>
+  </url><url>
+    <loc>https://blog.zhangky.com/posts/</loc>
+    <lastmod>2026-12-22T09:00:00+08:00</lastmod>
+  </url><url>
+    <loc>https://blog.zhangky.com/tags/</loc>
+    <lastmod>2026-12-22T09:00:00+08:00</lastmod>
+  </url><url>
+    <loc>https://blog.zhangky.com/tags/%E5%A4%A7%E5%AD%A6%E7%94%9F/</loc>
+    <lastmod>2026-12-22T09:00:00+08:00</lastmod>
+  </url><url>
+    <loc>https://blog.zhangky.com/tags/%E6%95%99%E8%82%B2/</loc>
+    <lastmod>2026-12-22T09:00:00+08:00</lastmod>
+  </url><url>
+    <loc>https://blog.zhangky.com/tags/%E7%AC%94%E8%AE%B0/</loc>
+    <lastmod>2026-12-22T09:00:00+08:00</lastmod>
+  </url><url>
+    <loc>https://blog.zhangky.com/posts/2026/12/2026-12-22-identity-or-rebellion/</loc>
+    <lastmod>2026-12-22T09:00:00+08:00</lastmod>
+  </url><url>
+    <loc>https://blog.zhangky.com/categories/%E9%9A%8F%E7%AC%94/</loc>
+    <lastmod>2026-12-22T09:00:00+08:00</lastmod>
+  </url><url>
     <loc>https://blog.zhangky.com/tags/ai/</loc>
     <lastmod>2026-12-16T09:00:00+08:00</lastmod>
   </url><url>
     <loc>https://blog.zhangky.com/posts/2026/12/2026-12-16-ai-era-bu-not-that-simple/</loc>
-    <lastmod>2026-12-16T09:00:00+08:00</lastmod>
-  </url><url>
-    <loc>https://blog.zhangky.com/categories/</loc>
-    <lastmod>2026-12-16T09:00:00+08:00</lastmod>
-  </url><url>
-    <loc>https://blog.zhangky.com/</loc>
-    <lastmod>2026-12-16T09:00:00+08:00</lastmod>
-  </url><url>
-    <loc>https://blog.zhangky.com/posts/</loc>
-    <lastmod>2026-12-16T09:00:00+08:00</lastmod>
-  </url><url>
-    <loc>https://blog.zhangky.com/tags/</loc>
     <lastmod>2026-12-16T09:00:00+08:00</lastmod>
   </url><url>
     <loc>https://blog.zhangky.com/categories/technology/</loc>
@@ -33,9 +48,6 @@
     <lastmod>2026-12-16T09:00:00+08:00</lastmod>
   </url><url>
     <loc>https://blog.zhangky.com/posts/2026/12/2026-12-12-ai-era-book-reading/</loc>
-    <lastmod>2026-12-12T09:00:00+08:00</lastmod>
-  </url><url>
-    <loc>https://blog.zhangky.com/tags/%E7%AC%94%E8%AE%B0/</loc>
     <lastmod>2026-12-12T09:00:00+08:00</lastmod>
   </url><url>
     <loc>https://blog.zhangky.com/categories/%E8%AF%BB%E4%B9%A6/</loc>
@@ -156,9 +168,6 @@
     <lastmod>2026-08-13T00:30:00+08:00</lastmod>
   </url><url>
     <loc>https://blog.zhangky.com/posts/2026/08/2026-08-05-harness-engineering-for-rsi/</loc>
-    <lastmod>2026-08-05T22:00:00+08:00</lastmod>
-  </url><url>
-    <loc>https://blog.zhangky.com/categories/%E9%9A%8F%E7%AC%94/</loc>
     <lastmod>2026-08-05T22:00:00+08:00</lastmod>
   </url><url>
     <loc>https://blog.zhangky.com/posts/2026/08/2026-08-03-life-main-quest/</loc>
